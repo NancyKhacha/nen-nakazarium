@@ -219,7 +219,7 @@ strong { font-weight: 700; }
 @media (max-width: 767px) { .spot { width: 240px; margin: 0 auto; } }
 
 /* стилизации: грамоты, челобитная, житие */
-.doc { display: grid; grid-template-columns: 608px minmax(0, 1fr); column-gap: 48px; align-items: center; }
+.doc { display: grid; grid-template-columns: 608px minmax(0, 1fr); column-gap: 48px; align-items: start; }
 .doc--right { grid-template-columns: minmax(0, 1fr) 608px; }
 .doc--right .doc__img { order: 2; }
 .doc__txt { max-width: 640px; }
@@ -442,21 +442,39 @@ strong { font-weight: 700; }
 
 /* слои старых анимаций: моргание, часы, снег */
 .lay { position: absolute; pointer-events: none; height: auto; max-width: none; }
-.blink-half, .blink-closed { opacity: 0; animation: blink 6.5s infinite; }
+.blink-half, .blink-closed { opacity: 0; animation: blink 3.4s infinite; }
 .blink-half { animation-name: blink-half; }
-@keyframes blink { 0%, 91.4%, 94.6%, 100% { opacity: 0; } 92.2%, 93.8% { opacity: 1; } }
-@keyframes blink-half { 0%, 90.6%, 95.4%, 100% { opacity: 0; } 91%, 95% { opacity: 1; } }
+@keyframes blink { 0%, 88%, 95%, 100% { opacity: 0; } 89.5%, 93.5% { opacity: 1; } }
+@keyframes blink-half { 0%, 86.5%, 96.5%, 100% { opacity: 0; } 87.5%, 95.5% { opacity: 1; } }
 .hand { transform: rotate(var(--a0)); }
-.is-in .hand.minute { animation: tick 60s steps(60) infinite; }
-.is-in .hand.hour { animation: tick 720s linear infinite; }
+.is-in .hand.minute { animation: tick 40s linear infinite; }
+.is-in .hand.hour { animation: tick 480s linear infinite; }
 @keyframes tick { from { transform: rotate(var(--a0)); } to { transform: rotate(calc(var(--a0) + 360deg)); } }
 .snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .snow i { position: absolute; top: -4%; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(43, 34, 28, .35); opacity: .9; animation: fall var(--d) linear var(--dl) infinite; }
 @keyframes fall { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--fallh, 110vh)); } }
 
+/* живые детали гравюр: слои, вырезанные из самой гравюры (см. _build/anim.py) */
+.al { position: absolute; height: auto; max-width: none; pointer-events: none; will-change: transform; animation-duration: var(--dur, 3s); animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-play-state: paused; }
+.eng.is-on .al { animation-play-state: running; }
+.al--drift { animation-name: al-drift; animation-direction: alternate; }
+.al--sway { animation-name: al-sway; animation-direction: alternate; }
+.al--bob { animation-name: al-bob; animation-direction: alternate; }
+.al--breathe { animation-name: al-breathe; transform-origin: 50% 100%; }
+.al--rattle { animation-name: al-rattle; transform-origin: 50% 90%; }
+.al--flicker { animation-name: al-flicker; animation-duration: 1.7s; animation-timing-function: steps(1, end); transform-origin: 50% 100%; }
+.al--crawl { animation-name: al-crawl; animation-direction: alternate; animation-timing-function: linear; }
+@keyframes al-drift { from { transform: translateX(0); } to { transform: translateX(var(--tx, 2%)); } }
+@keyframes al-sway { from { transform: rotate(calc(var(--amp, 4) * -1deg)); } to { transform: rotate(calc(var(--amp, 4) * 1deg)); } }
+@keyframes al-bob { from { transform: translateY(0); } to { transform: translateY(calc(var(--amp, 8) * -1%)); } }
+@keyframes al-breathe { 0%, 100% { transform: scale(1, 1); } 45% { transform: scale(1.018, 1.035); } }
+@keyframes al-rattle { 0%, 62%, 100% { transform: rotate(0) translate(0, 0); } 66% { transform: rotate(-3deg) translate(-1%, -2%); } 70% { transform: rotate(3deg) translate(1%, 0); } 74% { transform: rotate(-2deg) translate(-1%, -1%); } 78% { transform: rotate(1.5deg); } 82% { transform: rotate(0); } }
+@keyframes al-flicker { 0% { transform: scale(1, 1); filter: brightness(1); } 18% { transform: scale(1.02, 1.07); filter: brightness(1.08); } 34% { transform: scale(.995, 1.02); } 52% { transform: scale(1.03, 1.1); filter: brightness(1.12); } 70% { transform: scale(1, 1.03); filter: brightness(1); } 86% { transform: scale(1.02, 1.06); } }
+@keyframes al-crawl { from { transform: translateX(0); } to { transform: translateX(calc(var(--amp, 10) * 1%)); } }
+
 /* виньетки оживают, когда видны: короткое движение и долгая пауза */
 .spot img { transform-origin: 50% 50%; }
-.spot.is-in[data-anim] img { animation-duration: 7s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-delay: .8s; }
+.spot.is-in[data-anim] img { animation-duration: 4.6s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-delay: .8s; }
 .spot.is-in[data-anim="bell"] img { animation-name: a-bell; transform-origin: 50% 12%; }
 .spot.is-in[data-anim="swing"] img { animation-name: a-swing; transform-origin: 50% 8%; }
 .spot.is-in[data-anim="shake"] img { animation-name: a-shake; }
@@ -507,4 +525,5 @@ strong { font-weight: 700; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .eng > img:first-child, .js .spot img, .js .fact { opacity: 1; transform: none; }
   .snow, .steam, .glint, .blink-half, .blink-closed { display: none; }
+  .al { animation: none !important; }
 }

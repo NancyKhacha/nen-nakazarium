@@ -78,19 +78,33 @@ def fix(s):
 def svg(name, cls=''):
     s = open(os.path.join(B, 'svg', name + '.svg'), encoding='utf-8').read()
     s = re.sub(r'fill="#[0-9A-Fa-f]{3,6}"', 'fill="currentColor"', s)
-    s = re.sub(r'\s(width|height)="\d+"', '', s, count=2)
+    s = re.sub(r'<svg[^>]*>', lambda m: re.sub(r'\s(width|height)="[^"]*"', '', m.group(0)), s, count=1)  # размеры только у самого <svg>, не у его фигур
     s = s.replace('<svg ', f'<svg class="{cls}" aria-hidden="true" focusable="false" ', 1)
     return s
 
 # ---------- картинки ----------
-def picture(P, name, alt=None, sizes='100vw', eager=False):
+AL = json.load(open(os.path.join(B, 'anim_layers.json'), encoding='utf-8')) if os.path.exists(os.path.join(B, 'anim_layers.json')) else {}
+
+def anim_layers(P, name):
+    out = []
+    for L in AL.get(name, []):
+        st = f'left:{L["x"]:.3f}%;top:{L["y"]:.3f}%;width:{L["w"]:.3f}%;--dur:{L["dur"]}s'
+        if 'ox' in L: st += f';transform-origin:{L["ox"]:.1f}% {L["oy"]:.1f}%'
+        if 'tx' in L: st += f';--tx:{L["tx"]:.2f}%'
+        if 'amp' in L: st += f';--amp:{L["amp"]}'
+        out.append(f'<img class="al al--{L["t"]}" src="{P}assets/img/anim/{L["file"]}" alt="" aria-hidden="true" loading="lazy" decoding="async" style="{st}">')
+    return ''.join(out)
+
+def picture(P, name, alt=None, sizes='100vw', eager=False, anim=True):
     w, h = DIMS[name]
     a = esc(alt if alt is not None else ALT.get(name, ''))
     an = ANIM.get(name)
     base = an['base'] if an and an.get('base') else name
+    if anim and name in AL: base = name + '-a'
+    if not anim: an = None; base = name
     load = 'eager" fetchpriority="high' if eager else 'lazy'
     img = (f'<img src="{P}assets/img/{base}.webp" srcset="{P}assets/img/{base}-800.webp 800w, {P}assets/img/{base}.webp {w}w" '
-           f'sizes="{sizes}" width="{w}" height="{h}" alt="{a}" loading="{load}" decoding="async">') if base == name else \
+           f'sizes="{sizes}" width="{w}" height="{h}" alt="{a}" loading="{load}" decoding="async">') if base in (name, name + '-a') else \
           (f'<img src="{P}assets/img/{base}.webp" sizes="{sizes}" width="{w}" height="{h}" alt="{a}" loading="{load}" decoding="async">')
     layers = ''
     if an:
@@ -105,6 +119,7 @@ def picture(P, name, alt=None, sizes='100vw', eager=False):
                              f'transform-origin:{pct(h_["px"], h_["w"])} {pct(h_["py"], h_["h"])};--a0:{h_["a0"]}deg">' for h_ in an['hands'])
         elif an['type'] == 'snow':
             layers = '<div class="snow" aria-hidden="true"></div>'
+    if anim: layers = anim_layers(P, name) + layers
     return f'<div class="eng" style="aspect-ratio:{w}/{h}">{img}{layers}</div>'
 
 SPOT_ANIM = {'kniga': 'float', 'tablichka': 'tilt', 'klyuchi': 'swing', 'rostok': 'sway', 'varezhka': 'tap',
@@ -231,7 +246,7 @@ def tile(P, n, wide=False, cls=''):
     c = CH[n]
     toc = DATA['toc'][n - 1]
     return (f'<a class="tile{" tile--wide" if wide else ""} {cls}" href="{P}glava-{n}/">'
-            f'<div class="tile__img">{picture(P, c["header"], sizes="(min-width:1200px) 864px, 100vw")}</div>'
+            f'<div class="tile__img">{picture(P, c["header"], sizes="(min-width:1200px) 864px, 100vw", anim=False)}</div>'
             f'<div class="tile__txt"><p class="tile__num">Глава {WORD[n]}</p><p class="tile__title">{txt(c["title"])}</p>'
             f'<p class="tile__desc">{txt(toc["desc"])}</p></div></a>')
 
@@ -503,7 +518,7 @@ def prolog_page():
 <figure class="plate plate--full plate--head">{picture(P, 'pro-ryad', eager=True)}</figure>
 <section class="sec sec--intro"><div class="wrap">
   <div class="row"><div class="side side--empty"></div><div class="txt"><p class="dropcap">{txt(pr["scene"][0])}</p><p>{txt(pr["scene"][1])}</p></div></div>
-  <div class="doc doc--left"><div class="doc__img">{picture(P, 'pro-stolpB', sizes="(min-width:1200px) 608px, (min-width:768px) 368px, 100vw")}</div>
+  <div class="doc doc--left"><div class="doc__img">{picture(P, 'pro-stolpA', sizes="(min-width:1200px) 608px, (min-width:768px) 368px, 100vw")}</div>
     <div class="doc__txt"><p class="styl styl--i">{gram}</p><p class="doc__src">{txt(pr["gram_src"], True)}</p></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
@@ -521,7 +536,7 @@ def prolog_page():
 <section class="sec sec--cont"><div class="wrap"><div class="row"><div class="side side--empty"></div><div class="txt"><p>{txt(pr["about"])}</p></div></div></div></section>
 <section class="sec sec--expert"><div class="wrap"><div class="row row--expert"><aside class="side">{who}</aside><div class="txt">{ex}</div></div></div></section>
 <section class="sec"><div class="wrap">
-  <div class="doc doc--left doc--final"><div class="doc__img">{picture(P, 'pro-stolpA', sizes="(min-width:1200px) 608px, (min-width:768px) 368px, 100vw")}</div>
+  <div class="doc doc--left doc--final"><div class="doc__img">{picture(P, 'pro-stolpB', sizes="(min-width:1200px) 608px, (min-width:768px) 368px, 100vw")}</div>
     <div class="doc__txt"><p class="lead">{txt(pr["final"])}</p></div></div>
 </div></section>
 {booking(pr["bal"])}

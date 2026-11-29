@@ -34,6 +34,15 @@
     targets.forEach(function (t) { io.observe(t); });
   } else targets.forEach(function (t) { t.classList.add('is-in'); });
 
+  /* живые детали гравюр двигаются, только пока гравюра на экране */
+  var engs = $$('.eng');
+  if ('IntersectionObserver' in window) {
+    var on = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('is-on', e.isIntersecting); });
+    }, { rootMargin: '80px 0px' });
+    engs.forEach(function (t) { if (t.querySelector('.al')) on.observe(t); });
+  } else engs.forEach(function (t) { t.classList.add('is-on'); });
+
   /* запись к психологу: даты от завтрашнего дня, выбор времени */
   var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
   var SHORT = ['янв', 'февр', 'марта', 'апр', 'мая', 'июня', 'июля', 'авг', 'сент', 'окт', 'нояб', 'дек'];

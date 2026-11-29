@@ -1,0 +1,960 @@
+{
+"pro-ryad": [
+{
+"t": "drift",
+"file": "pro-ryad-0.webp",
+"x": 30,
+"y": 0,
+"w": 70,
+"h": 12,
+"dur": 26,
+"tx": 2.2857142857142856
+},
+{
+"t": "bob",
+"file": "pro-ryad-1.webp",
+"x": 39,
+"y": 7,
+"w": 8,
+"h": 6,
+"dur": 3.2,
+"amp": 10
+}
+],
+"pro-tabur": [
+{
+"t": "sway",
+"file": "pro-tabur-0.webp",
+"x": 69,
+"y": 2,
+"w": 14,
+"h": 31,
+"dur": 2.6,
+"ox": 57.14285714285714,
+"oy": 93.54838709677419,
+"amp": 4
+},
+{
+"t": "breathe",
+"file": "pro-tabur-1.webp",
+"x": 69,
+"y": 37,
+"w": 10,
+"h": 9,
+"dur": 3.6
+}
+],
+"pro-stolpA": [
+{
+"t": "drift",
+"file": "pro-stolpA-0.webp",
+"x": 0,
+"y": 0,
+"w": 33,
+"h": 15,
+"dur": 24,
+"tx": 6.666666666666668
+},
+{
+"t": "drift",
+"file": "pro-stolpA-1.webp",
+"x": 57,
+"y": 0,
+"w": 43,
+"h": 17,
+"dur": 28,
+"tx": -4.651162790697675
+},
+{
+"t": "bob",
+"file": "pro-stolpA-2.webp",
+"x": 42,
+"y": 0,
+"w": 10,
+"h": 6,
+"dur": 2.4,
+"amp": 12
+}
+],
+"pro-stolpB": [
+{
+"t": "sway",
+"file": "pro-stolpB-0.webp",
+"x": 43,
+"y": 85,
+"w": 13,
+"h": 15,
+"dur": 2.8,
+"ox": 50.0,
+"oy": 3.3333333333333335,
+"amp": 6
+},
+{
+"t": "sway",
+"file": "pro-stolpB-1.webp",
+"x": 5,
+"y": 85,
+"w": 20,
+"h": 13,
+"dur": 1.8,
+"ox": 85.0,
+"oy": 46.15384615384615,
+"amp": 4
+}
+],
+"ch1-kompot": [
+{
+"t": "sway",
+"file": "ch1-kompot-0.webp",
+"x": 84,
+"y": 8,
+"w": 10,
+"h": 14,
+"dur": 2.6,
+"ox": 50.0,
+"oy": 7.142857142857142,
+"amp": 5
+},
+{
+"t": "breathe",
+"file": "ch1-kompot-1.webp",
+"x": 86,
+"y": 79,
+"w": 14,
+"h": 17,
+"dur": 3.6
+}
+],
+"ch1-rozgi": [
+{
+"t": "sway",
+"file": "ch1-rozgi-0.webp",
+"x": 70,
+"y": 1,
+"w": 12,
+"h": 11,
+"dur": 2.6,
+"ox": 50.0,
+"oy": 90.9090909090909,
+"amp": 6
+},
+{
+"t": "rattle",
+"file": "ch1-rozgi-1.webp",
+"x": 6,
+"y": 68,
+"w": 17,
+"h": 29,
+"dur": 3.8
+},
+{
+"t": "drift",
+"file": "ch1-rozgi-2.webp",
+"x": 0,
+"y": 0,
+"w": 22,
+"h": 11,
+"dur": 22,
+"tx": 13.636363636363637
+}
+],
+"ch1-slovo": [
+{
+"t": "sway",
+"file": "ch1-slovo-0.webp",
+"x": 71,
+"y": 43,
+"w": 14,
+"h": 14,
+"dur": 2.8,
+"ox": 50.0,
+"oy": 92.85714285714286,
+"amp": 6
+},
+{
+"t": "drift",
+"file": "ch1-slovo-1.webp",
+"x": 77,
+"y": 0,
+"w": 23,
+"h": 10,
+"dur": 20,
+"tx": -13.043478260869565
+},
+{
+"t": "drift",
+"file": "ch1-slovo-2.webp",
+"x": 0,
+"y": 0,
+"w": 17,
+"h": 9,
+"dur": 24,
+"tx": 17.647058823529413
+}
+],
+"ch1-kovsh": [
+{
+"t": "drift",
+"file": "ch1-kovsh-0.webp",
+"x": 38,
+"y": 9,
+"w": 34,
+"h": 13,
+"dur": 7,
+"tx": 4.411764705882353
+},
+{
+"t": "sway",
+"file": "ch1-kovsh-1.webp",
+"x": 45,
+"y": 86,
+"w": 11,
+"h": 14,
+"dur": 2.6,
+"ox": 50.0,
+"oy": 3.571428571428571,
+"amp": 6
+}
+],
+"ch2-mayatnik": [
+{
+"t": "bob",
+"file": "ch2-mayatnik-0.webp",
+"x": 0,
+"y": 36,
+"w": 9,
+"h": 14,
+"dur": 3,
+"amp": 5
+}
+],
+"ch2-povest": [
+{
+"t": "sway",
+"file": "ch2-povest-0.webp",
+"x": 37,
+"y": 0,
+"w": 16,
+"h": 42,
+"dur": 3.4,
+"ox": 50.0,
+"oy": 2.380952380952381,
+"amp": 4
+},
+{
+"t": "drift",
+"file": "ch2-povest-1.webp",
+"x": 53,
+"y": 0,
+"w": 47,
+"h": 11,
+"dur": 24,
+"tx": -4.25531914893617
+}
+],
+"ch2-seriya": [
+{
+"t": "breathe",
+"file": "ch2-seriya-0.webp",
+"x": 51,
+"y": 4,
+"w": 10,
+"h": 9,
+"dur": 3.4
+},
+{
+"t": "drift",
+"file": "ch2-seriya-1.webp",
+"x": 70,
+"y": 0,
+"w": 30,
+"h": 17,
+"dur": 22,
+"tx": -10.0
+}
+],
+"ch2-pravila": [
+{
+"t": "sway",
+"file": "ch2-pravila-0.webp",
+"x": 32,
+"y": 40,
+"w": 9,
+"h": 19,
+"dur": 2,
+"ox": 50.0,
+"oy": 2.631578947368421,
+"amp": 8
+}
+],
+"ch3-sud": [
+{
+"t": "bob",
+"file": "ch3-sud-0.webp",
+"x": 37,
+"y": 32,
+"w": 15,
+"h": 26,
+"dur": 3.4,
+"amp": 3
+}
+],
+"ch3-chelobitnaya": [
+{
+"t": "breathe",
+"file": "ch3-chelobitnaya-0.webp",
+"x": 0,
+"y": 67,
+"w": 17,
+"h": 17,
+"dur": 3.8
+}
+],
+"ch3-vesy": [
+{
+"t": "drift",
+"file": "ch3-vesy-0.webp",
+"x": 30,
+"y": 2,
+"w": 70,
+"h": 28,
+"dur": 26,
+"tx": -2.142857142857143
+},
+{
+"t": "sway",
+"file": "ch3-vesy-1.webp",
+"x": 2,
+"y": 19,
+"w": 34,
+"h": 29,
+"dur": 4,
+"ox": 47.05882352941176,
+"oy": 3.4482758620689653,
+"amp": 2
+}
+],
+"ch3-svidetel": [
+{
+"t": "bob",
+"file": "ch3-svidetel-0.webp",
+"x": 56,
+"y": 12,
+"w": 18,
+"h": 15,
+"dur": 3,
+"amp": 8
+},
+{
+"t": "drift",
+"file": "ch3-svidetel-1.webp",
+"x": 40,
+"y": 23,
+"w": 23,
+"h": 24,
+"dur": 7,
+"tx": 5.217391304347826
+}
+],
+"ch3-prigovor": [
+{
+"t": "drift",
+"file": "ch3-prigovor-0.webp",
+"x": 30,
+"y": 0,
+"w": 70,
+"h": 17,
+"dur": 24,
+"tx": -2.5714285714285716
+},
+{
+"t": "sway",
+"file": "ch3-prigovor-1.webp",
+"x": 80,
+"y": 19,
+"w": 19,
+"h": 28,
+"dur": 3.4,
+"ox": 47.368421052631575,
+"oy": 5.357142857142857,
+"amp": 3
+},
+{
+"t": "bob",
+"file": "ch3-prigovor-2.webp",
+"x": 15,
+"y": 49,
+"w": 7,
+"h": 12,
+"dur": 3.2,
+"amp": 12
+}
+],
+"ch4-fiziolog": [
+{
+"t": "breathe",
+"file": "ch4-fiziolog-0.webp",
+"x": 35,
+"y": 8,
+"w": 23,
+"h": 24,
+"dur": 3.4
+},
+{
+"t": "flicker",
+"file": "ch4-fiziolog-1.webp",
+"x": 0,
+"y": 51,
+"w": 6,
+"h": 9,
+"dur": 3
+}
+],
+"ch4-krik": [
+{
+"t": "rattle",
+"file": "ch4-krik-0.webp",
+"x": 47,
+"y": 43,
+"w": 19,
+"h": 20,
+"dur": 1.6
+},
+{
+"t": "flicker",
+"file": "ch4-krik-1.webp",
+"x": 1,
+"y": 57,
+"w": 8,
+"h": 6,
+"dur": 3
+},
+{
+"t": "rattle",
+"file": "ch4-krik-2.webp",
+"x": 77,
+"y": 11,
+"w": 19,
+"h": 18,
+"dur": 2.4
+}
+],
+"ch4-buka": [
+{
+"t": "sway",
+"file": "ch4-buka-0.webp",
+"x": 6,
+"y": 6,
+"w": 10,
+"h": 21,
+"dur": 2.6,
+"ox": 50.0,
+"oy": 2.380952380952381,
+"amp": 6
+},
+{
+"t": "drift",
+"file": "ch4-buka-1.webp",
+"x": 79,
+"y": 2,
+"w": 21,
+"h": 19,
+"dur": 20,
+"tx": -14.285714285714286
+}
+],
+"ch4-molchanka": [
+{
+"t": "flicker",
+"file": "ch4-molchanka-0.webp",
+"x": 27,
+"y": 77,
+"w": 15,
+"h": 10,
+"dur": 3
+},
+{
+"t": "breathe",
+"file": "ch4-molchanka-1.webp",
+"x": 36,
+"y": 19,
+"w": 32,
+"h": 58,
+"dur": 4.2
+}
+],
+"ch4-uslovnaya": [
+{
+"t": "sway",
+"file": "ch4-uslovnaya-0.webp",
+"x": 5,
+"y": 21,
+"w": 22,
+"h": 26,
+"dur": 3,
+"ox": 81.81818181818183,
+"oy": 9.615384615384617,
+"amp": 4
+}
+],
+"ch4-priruchit": [
+{
+"t": "sway",
+"file": "ch4-priruchit-0.webp",
+"x": 79,
+"y": 0,
+"w": 12,
+"h": 22,
+"dur": 3.2,
+"ox": 50.0,
+"oy": 6.8181818181818175,
+"amp": 3
+},
+{
+"t": "breathe",
+"file": "ch4-priruchit-1.webp",
+"x": 46,
+"y": 20,
+"w": 34,
+"h": 56,
+"dur": 4.4
+}
+],
+"ch5-bashnya": [
+{
+"t": "drift",
+"file": "ch5-bashnya-0.webp",
+"x": 0,
+"y": 0,
+"w": 32,
+"h": 18,
+"dur": 24,
+"tx": 6.25
+},
+{
+"t": "drift",
+"file": "ch5-bashnya-1.webp",
+"x": 66,
+"y": 0,
+"w": 34,
+"h": 20,
+"dur": 28,
+"tx": -5.882352941176471
+},
+{
+"t": "sway",
+"file": "ch5-bashnya-2.webp",
+"x": 41,
+"y": 59,
+"w": 10,
+"h": 18,
+"dur": 2.8,
+"ox": 50.0,
+"oy": 5.555555555555555,
+"amp": 5
+}
+],
+"ch5-koleso": [
+{
+"t": "bob",
+"file": "ch5-koleso-0.webp",
+"x": 29,
+"y": 52,
+"w": 12,
+"h": 24,
+"dur": 2.6,
+"amp": 4
+}
+],
+"ch5-zhitie": [
+{
+"t": "drift",
+"file": "ch5-zhitie-0.webp",
+"x": 0,
+"y": 37,
+"w": 14,
+"h": 24,
+"dur": 6,
+"tx": 10.714285714285714
+}
+],
+"ch5-stena": [
+{
+"t": "breathe",
+"file": "ch5-stena-0.webp",
+"x": 2,
+"y": 0,
+"w": 21,
+"h": 14,
+"dur": 3.6
+}
+],
+"ch5-final": [
+{
+"t": "sway",
+"file": "ch5-final-0.webp",
+"x": 47,
+"y": 19,
+"w": 10,
+"h": 15,
+"dur": 2.8,
+"ox": 50.0,
+"oy": 6.666666666666667,
+"amp": 5
+}
+],
+"ch6-pravda": [
+{
+"t": "bob",
+"file": "ch6-pravda-0.webp",
+"x": 0,
+"y": 14,
+"w": 10,
+"h": 13,
+"dur": 2.6,
+"amp": 8
+},
+{
+"t": "sway",
+"file": "ch6-pravda-1.webp",
+"x": 81,
+"y": 29,
+"w": 18,
+"h": 24,
+"dur": 3.6,
+"ox": 50.0,
+"oy": 2.083333333333333,
+"amp": 2.5
+}
+],
+"ch6-eva": [
+{
+"t": "drift",
+"file": "ch6-eva-0.webp",
+"x": 34,
+"y": 1,
+"w": 66,
+"h": 20,
+"dur": 26,
+"tx": -2.4242424242424243
+},
+{
+"t": "bob",
+"file": "ch6-eva-1.webp",
+"x": 33,
+"y": 23,
+"w": 11,
+"h": 11,
+"dur": 2.4,
+"amp": 8
+}
+],
+"ch6-taimaut": [
+{
+"t": "sway",
+"file": "ch6-taimaut-0.webp",
+"x": 48,
+"y": 35,
+"w": 8,
+"h": 19,
+"dur": 3,
+"ox": 50.0,
+"oy": 50.0,
+"amp": 5
+}
+],
+"ch6-gramota": [
+{
+"t": "sway",
+"file": "ch6-gramota-0.webp",
+"x": 0,
+"y": 16,
+"w": 10,
+"h": 23,
+"dur": 3,
+"ox": 45.0,
+"oy": 2.1739130434782608,
+"amp": 4
+},
+{
+"t": "drift",
+"file": "ch6-gramota-1.webp",
+"x": 0,
+"y": 0,
+"w": 28,
+"h": 12,
+"dur": 22,
+"tx": 8.928571428571429
+}
+],
+"ch6-lego": [
+{
+"t": "flicker",
+"file": "ch6-lego-0.webp",
+"x": 29,
+"y": 8,
+"w": 7,
+"h": 14,
+"dur": 3
+}
+],
+"ch7-povest": [
+{
+"t": "drift",
+"file": "ch7-povest-0.webp",
+"x": 50,
+"y": 0,
+"w": 50,
+"h": 16,
+"dur": 24,
+"tx": -4.0
+},
+{
+"t": "bob",
+"file": "ch7-povest-1.webp",
+"x": 33,
+"y": 1,
+"w": 9,
+"h": 9,
+"dur": 2.6,
+"amp": 10
+},
+{
+"t": "bob",
+"file": "ch7-povest-2.webp",
+"x": 78,
+"y": 4,
+"w": 9,
+"h": 8,
+"dur": 3.1,
+"amp": 10
+}
+],
+"ch7-stud": [
+{
+"t": "drift",
+"file": "ch7-stud-0.webp",
+"x": 27,
+"y": 4,
+"w": 41,
+"h": 14,
+"dur": 18,
+"tx": 3.658536585365854
+}
+],
+"ch7-tri": [
+{
+"t": "drift",
+"file": "ch7-tri-0.webp",
+"x": 19,
+"y": 23,
+"w": 8,
+"h": 18,
+"dur": 6,
+"tx": 18.75
+},
+{
+"t": "sway",
+"file": "ch7-tri-1.webp",
+"x": 11,
+"y": 28,
+"w": 8,
+"h": 14,
+"dur": 2.8,
+"ox": 50.0,
+"oy": 3.571428571428571,
+"amp": 5
+}
+],
+"ch7-okno": [
+{
+"t": "drift",
+"file": "ch7-okno-0.webp",
+"x": 28,
+"y": 0,
+"w": 72,
+"h": 13,
+"dur": 24,
+"tx": -2.2222222222222223
+},
+{
+"t": "bob",
+"file": "ch7-okno-1.webp",
+"x": 10,
+"y": 7,
+"w": 10,
+"h": 9,
+"dur": 2.5,
+"amp": 10
+},
+{
+"t": "bob",
+"file": "ch7-okno-2.webp",
+"x": 21,
+"y": 10,
+"w": 8,
+"h": 7,
+"dur": 2.9,
+"amp": 10
+}
+],
+"ch8-onfim": [
+{
+"t": "drift",
+"file": "ch8-onfim-0.webp",
+"x": 18,
+"y": 0,
+"w": 82,
+"h": 15,
+"dur": 26,
+"tx": -1.951219512195122
+},
+{
+"t": "breathe",
+"file": "ch8-onfim-1.webp",
+"x": 52,
+"y": 63,
+"w": 17,
+"h": 17,
+"dur": 3.8
+}
+],
+"ch8-gromko": [
+{
+"t": "flicker",
+"file": "ch8-gromko-0.webp",
+"x": 20,
+"y": 47,
+"w": 6,
+"h": 8,
+"dur": 3
+},
+{
+"t": "rattle",
+"file": "ch8-gromko-1.webp",
+"x": 37,
+"y": 45,
+"w": 10,
+"h": 9,
+"dur": 2.2
+},
+{
+"t": "bob",
+"file": "ch8-gromko-2.webp",
+"x": 63,
+"y": 68,
+"w": 10,
+"h": 22,
+"dur": 1.6,
+"amp": 6
+}
+],
+"ch8-penicillin": [
+{
+"t": "sway",
+"file": "ch8-penicillin-0.webp",
+"x": 27,
+"y": 0,
+"w": 34,
+"h": 10,
+"dur": 3.6,
+"ox": 50.0,
+"oy": 0.0,
+"amp": 2
+},
+{
+"t": "sway",
+"file": "ch8-penicillin-1.webp",
+"x": 18,
+"y": 1,
+"w": 11,
+"h": 18,
+"dur": 3,
+"ox": 50.0,
+"oy": 2.7777777777777777,
+"amp": 4
+}
+],
+"ch8-poklon": [
+{
+"t": "drift",
+"file": "ch8-poklon-0.webp",
+"x": 34,
+"y": 0,
+"w": 66,
+"h": 13,
+"dur": 26,
+"tx": -2.4242424242424243
+},
+{
+"t": "breathe",
+"file": "ch8-poklon-1.webp",
+"x": 76,
+"y": 54,
+"w": 24,
+"h": 9,
+"dur": 3.6
+},
+{
+"t": "bob",
+"file": "ch8-poklon-2.webp",
+"x": 54,
+"y": 11,
+"w": 10,
+"h": 8,
+"dur": 2.6,
+"amp": 10
+}
+],
+"ch9-sboy": [
+{
+"t": "sway",
+"file": "ch9-sboy-0.webp",
+"x": 80,
+"y": 28,
+"w": 18,
+"h": 22,
+"dur": 2.6,
+"ox": 50.0,
+"oy": 95.45454545454545,
+"amp": 3
+}
+],
+"ch9-bak": [
+{
+"t": "drift",
+"file": "ch9-bak-0.webp",
+"x": 18,
+"y": 0,
+"w": 82,
+"h": 15,
+"dur": 26,
+"tx": -1.829268292682927
+}
+],
+"ch9-izvinenie": [
+{
+"t": "sway",
+"file": "ch9-izvinenie-0.webp",
+"x": 59,
+"y": 48,
+"w": 16,
+"h": 17,
+"dur": 2.4,
+"ox": 50.0,
+"oy": 94.11764705882352,
+"amp": 4
+}
+],
+"ch9-indulgencia": [
+{
+"t": "flicker",
+"file": "ch9-indulgencia-0.webp",
+"x": 0,
+"y": 52,
+"w": 10,
+"h": 18,
+"dur": 3
+}
+]
+}
