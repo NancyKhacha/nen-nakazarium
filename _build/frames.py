@@ -57,6 +57,12 @@ def frame(name, spec):
     for (ax, ay, bx, by, th) in spec.get('keep', []):  # что оставить как в гравюре (например, стрелку часов поверх совы)
         cv2.line(mask, (int(ax * W / 100), int(ay * H / 100)), (int(bx * W / 100), int(by * H / 100)), 0, int(th))
     mask = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+    # 30.11: без дыр. Внутри новой детали тон иногда совпадает со старой гравюрой (чулок поверх юбки),
+    # и там проступал оригинал: нога «полупрозрачная», крылья совы просвечивают. Замыкаем контур и заливаем все внутри.
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+    inv = np.pad((1 - mask).astype(np.uint8), 1, constant_values=1)  # рамка из «снаружи», чтобы заливка шла от края даже у деталей в углу
+    cv2.floodFill(inv, np.zeros((H + 4, W + 4), np.uint8), (0, 0), 2)
+    mask = np.where(inv[1:-1, 1:-1] == 1, 1, mask).astype(np.uint8)
     mask = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 4)
     mask = np.clip(mask * 1.6, 0, 1)
     if spec.get('keep'):

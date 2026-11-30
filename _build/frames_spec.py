@@ -55,7 +55,7 @@ FRAMES = {
     # глава 5 (в башне еще идут часы)
     'ch5-bashnya': [F('cat', [73, 24, 88, 38], "the cat lying on the roof at the right: it YAWNS and stretches one front paw forward", dur=7),
                     # 30.11: вместо стрелок сова вылетает из дверцы; часовая стрелка остается поверх крыла
-                    F('fly', [44, 24, 58, 42], "the owl flies out of its door", dur=5, delay=-2, file='ch5-bashnya_fly_c.png', keep=[(48.75, 31.3, 46.45, 37.0, 14)])],
+                    F('fly', [44, 24, 58, 42], "the owl flies out of its door", dur=5, delay=-2, file='ch5-bashnya_fly_c.png')],  # сова впереди стрелки: она вылетает из дверцы в циферблате
     'ch5-koleso': [F('face', [35, 31, 52, 57], "the woman's face in the center of the wheel: she ROLLS HER EYES UP even more and puffs her cheeks, exasperated", dur=6)],
     'ch5-zhitie': [F('imp', [65, 29, 87, 57], "the imp spreads its wings", dur=5, file='ch5-zhitie_imp_c.png')],
     'ch5-stena': [F('cat', [0, 0, 25, 17], "the cat lying on top of the wall: it LIFTS ITS HEAD and looks down at the boy, its tail curls", dur=6)],
