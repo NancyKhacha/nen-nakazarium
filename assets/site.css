@@ -594,6 +594,7 @@ main > .plate--sep { margin-top: var(--sec); }
 @media (max-width: 767px) { .h2-seo { font-size: 16px; line-height: 24px; } .sec > .wrap > .h2-seo + * { margin-top: 8px; } }
 /* чему вы научитесь */
 .sec > .wrap > .learn { margin-top: 64px; }
+.hunt + .sec--learn > .wrap { padding-top: var(--sec); }
 .learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 64px; max-width: 1184px; }
 .learn__h { font: 400 var(--m)/var(--m-lh) var(--old); margin: 0 0 12px; text-wrap: balance; }
 @media (max-width: 767px) { .sec > .wrap > .learn { margin-top: 36px; } .learn { grid-template-columns: 1fr; gap: 32px; } .learn__h { margin-bottom: 8px; } }
@@ -669,14 +670,39 @@ main > .plate--sep { margin-top: var(--sec); }
 .owl-hit--book img { width: 100%; height: 100%; display: block; }
 .owl-hit--book.is-found::after { border-color: var(--paper); border-radius: 50%; }
 @media (max-width: 767px) { .owl-hit--book { width: 72px; height: 72px; top: -44px; right: -4px; } }
-/* счетчик в шапке */
-.owlc { margin-left: auto; border: 0; background: transparent; padding: 6px 0; font: 400 16px/24px var(--serif); color: var(--ink-2); cursor: pointer; }
+/* счетчик в шапке: пиктограмма совы и «12 из 50» */
+.owlc { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 6px 0; font: 400 16px/24px var(--serif); color: var(--ink-2); cursor: pointer; }
+.owlc__i { width: 24px; height: 24px; flex: none; color: var(--bakan); }
 .owlc b { font-weight: 400; color: var(--bakan); }
 .owlc:hover { color: var(--ink); }
-.owlc.is-done b { color: var(--blue); }
+.owlc.is-done b, .owlc.is-done .owlc__i { color: var(--blue); }
 .owlc + .top__nav { margin-left: 38px; }
 @media (max-width: 767px) {
-  .owlc { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); font-size: 12px; line-height: 16px; }
+  .owlc { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); font-size: 12px; line-height: 16px; gap: 4px; }
+  .owlc__i { width: 20px; height: 20px; }
+}
+/* охота на сов на главной: бакановая полоса, чтобы правила розыгрыша не пропустили */
+.hunt { background: var(--bakan); color: var(--paper); margin-top: var(--sec); }
+.hunt__in { display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: 96px; padding-top: 112px; padding-bottom: 112px; align-items: start; }
+.hunt__seo { font: 400 16px/24px var(--serif); color: var(--on-dark-2); margin: 0; }
+.hunt__h { font: 400 var(--l)/var(--l-lh) var(--old); letter-spacing: -1.2px; margin-top: 16px; text-wrap: balance; }
+.hunt__h .acc { color: var(--on-dark-2); }
+.hunt__p { margin-top: 24px; max-width: 640px; }
+.hunt__p--lead { font: 400 var(--m)/var(--m-lh) var(--old); margin-top: 32px !important; }
+.hunt__count { display: flex; align-items: center; gap: 16px; font: 400 var(--m)/var(--m-lh) var(--old); padding-bottom: 28px; border-bottom: 1px solid rgba(248, 237, 215, .3); }
+.hunt__count b { font-weight: 400; color: var(--on-dark-2); }
+.hunt__owl { width: 48px; height: 48px; flex: none; color: var(--paper); }
+.hunt__rh { font-size: 16px; line-height: 24px; color: var(--on-dark-2); margin-top: 28px; }
+.hunt__rules { list-style: none; counter-reset: r; padding: 0; margin: 12px 0 0; display: grid; gap: 16px; }
+.hunt__rules li { counter-increment: r; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; font-size: 16px; line-height: 24px; }
+.hunt__rules li::before { content: counter(r); font: 400 28px/24px var(--old); color: var(--on-dark-2); }
+.hunt__hint { font-size: 16px; line-height: 24px; color: var(--on-dark-2); margin-top: 24px; font-style: italic; }
+.hunt :focus-visible { outline-color: var(--paper); }
+@media (max-width: 1199px) { .hunt__in { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 72px; padding-bottom: 72px; } }
+@media (max-width: 767px) {
+  .hunt__in { padding-top: 56px; padding-bottom: 56px; gap: 36px; }
+  .hunt__p--lead { margin-top: 20px !important; }
+  .hunt__owl { width: 40px; height: 40px; }
 }
 /* «на этой странице вы нашли N из M сов» перед следующей главой и над оглавлением */
 .owl-left { font-size: 16px; line-height: 24px; color: var(--ink-2); max-width: 736px; }
