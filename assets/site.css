@@ -276,7 +276,7 @@ strong { font-weight: 700; }
 .chron__h { font: 400 var(--l)/var(--l-lh) var(--old); color: var(--bakan); margin: 0 0 8px; letter-spacing: -1.2px; }
 .chron__y { font-size: var(--cap); line-height: var(--cap-lh); color: var(--bakan); margin-bottom: 4px; }
 .chron__n { color: var(--ink-2); }
-@media (min-width: 768px) { .row--chron .side { display: flex; align-items: flex-end; } .row--chron .side > * { position: sticky; bottom: 96px; top: auto; } }
+@media (min-width: 768px) { .row--chron .side { display: flex; align-items: flex-end; } }
 @media (max-width: 767px) { .row--chron { display: flex; flex-direction: column-reverse; } .row--chron .side-img { margin-top: 32px; } }
 
 /* лог вечера: время и реплика на одной линии, одним кеглем */

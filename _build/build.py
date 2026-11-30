@@ -384,8 +384,9 @@ def render_body(P, n):
             name = b.get('img')
             if not name:
                 out.row('', f'<div class="doc__txt">{inner}</div>', 'row--styl')
-            elif name in DOC_SIDE:
-                out.row(side_img(P, name), f'<div class="doc__txt">{inner}</div>', 'row--styl row--styl-side')
+            elif name in DOC_SIDE:  # стилизация сразу под заглавной гравюрой: текст отдельно, картинка уходит к следующему абзацу
+                out.row('', f'<div class="doc__txt">{inner}</div>', 'row--styl')
+                pending = name
             else:
                 side = 'doc--left' if out.doc_i % 2 == 0 else 'doc--right'
                 out.doc_i += 1

@@ -35,25 +35,25 @@ FACT = {
 
 # виньетки Codex: (абзац, имя). Стоят у абзаца, к которому относятся, и не ближе ~1100 знаков к другой картинке
 SPOTS = {
-    1: [(12, 'ch1-spot-kniga'), (17, 'ch1-spot-klyuchi'), (19, 'ch1-spot-tablichka'), (28, 'ch1-spot-rostok')],
+    1: [(12, 'ch1-spot-kniga'), (16, 'ch1-spot-klyuchi'), (19, 'ch1-spot-tablichka'), (28, 'ch1-spot-rostok')],
     2: [(13, 'ch2-spot-varezhka'), (16, 'ch2-spot-podushka'), (22, 'ch2-spot-botinki')],
-    3: [(10, 'ch3-spot-mozg'), (14, 'ch3-spot-lupa'), (18, 'ch3-spot-sklyanki')],
-    5: [(4, 'ch5-spot-truba')],
+    3: [(10, 'ch3-spot-mozg'), (13, 'ch3-spot-lupa'), (17, 'ch3-spot-sklyanki')],
+    5: [(3, 'ch5-spot-truba')],
     6: [(7, 'ch6-spot-venik'), (10, 'ch6-spot-shapka')],
     7: [(7, 'ch7-spot-ulitka'), (14, 'ch7-spot-zerkalo')],
-    8: [(5, 'ch8-spot-venok'), (13, 'ch8-spot-schety'), (21, 'ch8-spot-zapiska')],
+    8: [(5, 'ch8-spot-venok'), (13, 'ch8-spot-schety'), (20, 'ch8-spot-zapiska')],
     9: [(8, 'ch9-spot-chaynik'), (22, 'ch9-spot-kolokolchik')],
 }
 
 # широкие гравюры, которые встают на поле рядом со своим текстом (иначе рядом слишком много картинок)
-SIDE_IMG = {'ch2-seriya', 'ch3-svidetel', 'ch5-koleso', 'ch8-penicillin'}
+SIDE_IMG = {'ch8-penicillin'}
 # переставить гравюру перед абзацем: (глава, гравюра) -> номер абзаца
-MOVE_IMG = {(3, 'ch3-svidetel'): 20, (5, 'ch5-koleso'): 6, (8, 'ch8-penicillin'): 17}
+MOVE_IMG = {(2, 'ch2-seriya'): 19, (3, 'ch3-svidetel'): 22, (5, 'ch5-koleso'): 6, (8, 'ch8-penicillin'): 17}
 # как ставить широкие гравюры на десктопе: full — во всю ширину, inset — в полях, offset — от колонки текста
-IMG_MODE = {'ch1-rozgi': 'offset', 'ch2-galereya': 'inset', 'ch3-vesy': 'offset', 'ch4-priruchit': 'full',
-            'ch5-stena': 'full', 'ch5-final': 'offset', 'ch6-eva': 'full', 'ch6-taimaut': 'offset', 'ch6-lego': 'inset',
+IMG_MODE = {'ch1-rozgi': 'offset', 'ch2-galereya': 'inset', 'ch2-seriya': 'offset', 'ch3-vesy': 'offset', 'ch3-svidetel': 'offset', 'ch4-priruchit': 'full',
+            'ch5-koleso': 'offset', 'ch5-stena': 'full', 'ch5-final': 'offset', 'ch6-eva': 'full', 'ch6-taimaut': 'offset', 'ch6-lego': 'inset',
             'ch7-tri': 'inset', 'ch8-gromko': 'full', 'ch8-penicillin': 'offset', 'ch9-bak': 'full', 'ch9-izvinenie': 'offset'}
-# стилизация сразу после заглавной гравюры: ее картинка уходит на поле
+# стилизация сразу после заглавной гравюры: стилизация идет текстом, ее картинка встает на поле у следующего абзаца
 DOC_SIDE = {'ch3-chelobitnaya'}
 # летопись: гравюра на поле в конце, а не сразу под заглавной
 CHRONICLE_IMG_END = True
