@@ -683,6 +683,7 @@ main > .plate--sep { margin-top: var(--sec); }
 }
 /* охота на сов на главной: бакановая полоса, чтобы правила розыгрыша не пропустили */
 .hunt { background: var(--bakan); color: var(--paper); margin-top: var(--sec); }
+.book + .hunt { margin-top: 0; }  /* сразу за синей записью, без бумажной полоски между ними */
 .hunt__in { display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: 96px; padding-top: 112px; padding-bottom: 112px; align-items: start; }
 .hunt__seo { font: 400 16px/24px var(--serif); color: var(--on-dark-2); margin: 0; }
 .hunt__h { font: 400 var(--l)/var(--l-lh) var(--old); letter-spacing: -1.2px; margin-top: 16px; text-wrap: balance; }

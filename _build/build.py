@@ -708,18 +708,6 @@ def home_page():
     <div class="txt"><p class="lead">{txt(hm["lead"])}</p><p>{txt(hm["lead2"])}</p></div>
   </div>
 </div></section>
-<section class="hunt" id="sovy" aria-labelledby="hunt-h"><div class="wrap hunt__in">
-  <div class="hunt__main">
-    <h2 class="hunt__seo" id="hunt-h">{txt(hm["hunt_seo"])}</h2>
-    <p class="hunt__h">{with_acc(txt(hm["hunt_h"]), hm["hunt_acc"])}</p>
-    {"".join(f'<p class="hunt__p{" hunt__p--lead" if k == 0 else ""}">{txt(x)}</p>' for k, x in enumerate(hm["hunt_p"]))}
-  </div>
-  <div class="hunt__side">
-    <p class="hunt__count">{svg('owl', 'hunt__owl')}<span>Найдено <b data-owl-n>0</b> из {OWL_TOTAL}</span></p>
-    <p class="hunt__rh">{txt(hm["hunt_rules_h"])}</p>
-    <ol class="hunt__rules">{"".join(f'<li>{txt(x)}</li>' for x in hm["hunt_rules"])}</ol>
-  </div>
-</div></section>
 <section class="sec sec--learn"><div class="wrap">
   <h2 class="h2-seo">{txt(hm["learn"])}</h2>
   <p class="h2 h2--play">{with_acc(txt(hm["learn_big"]), hm["learn_acc"])}</p>
@@ -739,6 +727,18 @@ def home_page():
   </div></div>
 </div></section>
 {booking(PROLOG["bal"], P)}
+<section class="hunt" id="sovy" aria-labelledby="hunt-h"><div class="wrap hunt__in">
+  <div class="hunt__main">
+    <h2 class="hunt__seo" id="hunt-h">{txt(hm["hunt_seo"])}</h2>
+    <p class="hunt__h">{with_acc(txt(hm["hunt_h"]), hm["hunt_acc"])}</p>
+    {"".join(f'<p class="hunt__p{" hunt__p--lead" if k == 0 else ""}">{txt(x)}</p>' for k, x in enumerate(hm["hunt_p"]))}
+  </div>
+  <div class="hunt__side">
+    <p class="hunt__count">{svg('owl', 'hunt__owl')}<span>Найдено <b data-owl-n>0</b> из {OWL_TOTAL}</span></p>
+    <p class="hunt__rh">{txt(hm["hunt_rules_h"])}</p>
+    <ol class="hunt__rules">{"".join(f'<li>{txt(x)}</li>' for x in hm["hunt_rules"])}</ol>
+  </div>
+</div></section>
 <section class="sec sec--start"><div class="wrap">
   <h2 class="h2-seo">{txt(hm["start"])}</h2>
   <a class="tile tile--wide tile--pro" href="{P}prolog/">
