@@ -198,7 +198,8 @@ strong { font-weight: 700; }
 
 /* гравюры */
 .eng { position: relative; overflow: hidden; background: var(--paper); }
-.eng > img:first-child { width: 100%; height: 100%; object-fit: cover; }
+.eng > picture { display: contents; }
+.eng__img { width: 100%; height: 100%; object-fit: cover; }
 .plate { margin: 0; }
 .plate--full { max-width: 1440px; margin: 0 auto; }
 .plate--head { margin-top: 0; }
@@ -447,9 +448,9 @@ main > .plate--sep { margin-top: var(--sec); }
 
 /* ---------- микроанимации ---------- */
 /* гравюры проявляются, когда до них доходит прокрутка */
-.js .eng > img:first-child, .js .spot img, .js .fact { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
-.js .is-in > img:first-child, .js .spot.is-in img, .js .fact.is-in { opacity: 1; transform: none; }
-.js .plate--head .eng > img:first-child { opacity: 1; transform: none; }
+.js .eng__img, .js .spot img, .js .fact { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.js .is-in .eng__img, .js .spot.is-in img, .js .fact.is-in { opacity: 1; transform: none; }
+.js .plate--head .eng__img { opacity: 1; transform: none; }
 
 /* слои старых анимаций: моргание, часы, снег */
 .lay { position: absolute; pointer-events: none; height: auto; max-width: none; }
@@ -745,7 +746,7 @@ main > .plate--sep { margin-top: var(--sec); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .eng > img:first-child, .js .spot img, .js .fact { opacity: 1; transform: none; }
+  .js .eng__img, .js .spot img, .js .fact { opacity: 1; transform: none; }
   .snow, .steam, .glint, .blink-half, .blink-closed { display: none; }
   .al { animation: none !important; }
   .fr { display: none; }

@@ -155,9 +155,17 @@ def picture(P, name, alt=None, sizes='100vw', eager=False, anim=True):
     if not anim: an = None; base = name
     load = 'eager" fetchpriority="high' if eager else 'lazy'
     v = _imgver(base)  # метка версии: после правки гравюры браузер берет новый файл, а не старый из кэша
-    img = (f'<img src="{P}assets/img/{base}.webp?v={v}" srcset="{P}assets/img/{base}-800.webp?v={v} 800w, {P}assets/img/{base}.webp?v={v} {w}w" '
-           f'sizes="{sizes}" width="{w}" height="{h}" alt="{a}" loading="{load}" decoding="async">') if base in (name, name + '-a') else \
-          (f'<img src="{P}assets/img/{base}.webp" sizes="{sizes}" width="{w}" height="{h}" alt="{a}" loading="{load}" decoding="async">')
+    if base in (name, name + '-a'):
+        # 30.11: AVIF (вдвое легче на штриховке) для браузеров, которые его понимают, иначе WebP; 1200 px — промежуточный размер для телефонов
+        mid = w > 1200
+        def ss(ext):
+            return ', '.join([f'{P}assets/img/{base}-800.{ext}?v={v} 800w'] + ([f'{P}assets/img/{base}-1200.{ext}?v={v} 1200w'] if mid else []) +
+                             [f'{P}assets/img/{base}.{ext}?v={v} {w}w'])
+        img = (f'<picture><source type="image/avif" srcset="{ss("avif")}" sizes="{sizes}">'
+               f'<img class="eng__img" src="{P}assets/img/{base}.webp?v={v}" srcset="{ss("webp")}" '
+               f'sizes="{sizes}" width="{w}" height="{h}" alt="{a}" loading="{load}" decoding="async"></picture>')
+    else:
+        img = f'<img class="eng__img" src="{P}assets/img/{base}.webp" sizes="{sizes}" width="{w}" height="{h}" alt="{a}" loading="{load}" decoding="async">'
     layers = ''
     if an:
         W0, H0 = DATA['dims'][name]
