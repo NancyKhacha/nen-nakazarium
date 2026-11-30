@@ -43,6 +43,18 @@
     engs.forEach(function (t) { if (t.querySelector('.al, .fr')) on.observe(t); });
   } else engs.forEach(function (t) { t.classList.add('is-on'); });
 
+  /* главная: плавающая строка прячется, пока на экране запись к психологу;
+     логотип в шапке появляется, когда название на обложке ушло вверх */
+  var fbar = $('[data-fbar]'), book = $('#zapis'), cov = $('.cover__title');
+  if ('IntersectionObserver' in window) {
+    if (fbar && book) new IntersectionObserver(function (es) {
+      es.forEach(function (e) { fbar.classList.toggle('is-hidden', e.isIntersecting); });
+    }, { rootMargin: '-120px 0px -30% 0px' }).observe(book);
+    if (cov && top) new IntersectionObserver(function (es) {
+      es.forEach(function (e) { top.classList.toggle('is-past', !e.isIntersecting && e.boundingClientRect.top < 0); });
+    }, { rootMargin: '-100px 0px 0px 0px' }).observe(cov);
+  } else if (top) top.classList.add('is-past');
+
   /* запись к психологу: даты от завтрашнего дня, выбор времени */
   var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
   var SHORT = ['янв', 'февр', 'марта', 'апр', 'мая', 'июня', 'июля', 'авг', 'сент', 'окт', 'нояб', 'дек'];

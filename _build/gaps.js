@@ -30,9 +30,10 @@ window.gaps = async function (widths = [1440, 390], NEAR = { 1440: 360, 390: 280
     return out;
   }
   const res = {};
-  for (const W of widths) for (let n = 1; n <= 9; n++) {
-    const r = await measure(`/glava-${n}/`, W);
-    if (r.length) res[`${W} гл.${n}`] = r;
+  const pages = ['/', '/prolog/'].concat([1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `/glava-${n}/`));
+  for (const W of widths) for (const path of pages) {
+    const r = await measure(path, W);
+    if (r.length) res[`${W} ${path}`] = r;
   }
   return res;
 };

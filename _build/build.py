@@ -1,4 +1,4 @@
-"""Собирает сайт «Наказариум»: пролог (index.html) и девять глав (glava-N/index.html).
+"""Собирает сайт «Наказариум»: главную (index.html), пролог (prolog/index.html) и девять глав (glava-N/index.html).
 Тексты глав — _build/content.json (снимок прототипа, сверен с общим документом 28.11),
 тексты пролога — из макета в Фигме (PROLOG ниже), решения верстки — plan.py.
 Запуск из корня репозитория: python3 _build/build.py
@@ -180,7 +180,7 @@ def topbar(P, where):
     <a class="top__logo" href="{P or './'}" aria-label="Наказариум, на главную"><img src="{P}assets/img/logo.webp" width="720" height="226" alt="Наказариум"></a>
     <span class="top__where">{esc(where)}</span>
     <nav class="top__nav">
-      <a class="top__link" href="{P}#oglavlenie">Все главы</a>
+      <a class="top__link" href="{P}prolog/#oglavlenie">Все главы</a>
       <a class="btn btn--bal" href="#zapis">Записаться к психологу</a>
     </nav>
   </div>
@@ -248,7 +248,7 @@ def player(P, key, label):
 
 def tabbar(P):
     return f'''<nav class="tabbar" aria-label="Разделы">
-  <a class="tab" href="{P}#oglavlenie">{svg('book', 'tab__i')}<span>Главы</span></a>
+  <a class="tab" href="{P}prolog/#oglavlenie">{svg('book', 'tab__i')}<span>Главы</span></a>
   <button class="tab" type="button" data-listen>{svg('headphones', 'tab__i')}<span>Слушать</span></button>
   <a class="tab tab--bal" href="#zapis">{svg('balansity-mark', 'tab__i')}<span>Психолог</span></a>
 </nav>
@@ -515,13 +515,13 @@ PROLOG = {
 }
 
 def prolog_page():
-    P = ''
+    P = '../'
     pr = PROLOG
     expert = next(b for b in CH[0]['blocks'] if b['t'] == 'expert')
     h1 = txt(pr['h1'])
     for a in pr['h1acc']: h1 = with_acc(h1, a)
     ex = expert_html([natfix(plain(x)) for x in expert['paras']])
-    who = (f'<div class="who"><img class="who__img" src="assets/img/natalia.webp" width="240" height="240" alt="Наталья Кисельникова" loading="lazy">'
+    who = (f'<div class="who"><img class="who__img" src="{P}assets/img/natalia.webp" width="240" height="240" alt="Наталья Кисельникова" loading="lazy">'
            f'<p class="who__name">{esc(expert["name"])}</p><p class="who__role">{txt(expert["role"])}</p></div>')
     tiles = ''.join(tile(P, n, wide=n in (1, 9), cls=f'tile--n{n}') for n in range(1, 10))
     gram = txt(pr['gram'], True)
@@ -561,12 +561,103 @@ def prolog_page():
   <h2 class="h2 h2--i">{txt(pr["toc"], True)}</h2>
   <div class="tiles">{tiles}</div>
 </div></section>'''
-    return '\n'.join([head(P, 'Наказариум · Как правильно наказывать детей', 'Курс НЭН и психологов «Балансити» о том, как наказывать детей без ремня, крика и стыда.', 'page page--prolog'),
+    return '\n'.join([head(P, 'Пролог · Наказариум', 'Почему НЭН, издание, которое против ремня, решило научить вас наказывать детей.', 'page page--prolog'),
                       topbar(P, 'Пролог'), '<main>', body, '</main>', footer(P), player(P, 'prolog', 'Аудиоверсия пролога'), tabbar(P), tail(P)])
 
+# ---------- главная (30.11: текст согласован с Анастасией в чате, второй вариант лида) ----------
+HOME = {
+    'title': 'Наказариум',
+    'sub': 'Как правильно наказывать детей',
+    'joint': 'Совместный курс НЭН и психологического сервиса «Балансити»',
+    'lead': 'Ребенок лежит на полу у кассы и требует киндер? Нет, это нормально. Ненормально, когда у взрослого на этот случай всего два варианта: ремень или киндер. Мы нашли третий и еще несколько.',
+    'lead2': 'Все они про наказание, только в старом смысле слова: когда-то «наказать» значило «научить». Вы будете наказывать так, чтобы ребенок понимал, что натворил, и в следующий раз поступал иначе. А сами перестанете чувствовать себя то надзирателем, то заложником.',
+    'learn': 'Чему вы научитесь',
+    'learn_big': 'Ремень останется на штанах, а ребенок — в рамках', 'learn_acc': 'в рамках',
+    'items': [
+        ('Говорить «нет» один раз', 'И не сдавать его на пятой минуте нытья. Поначалу скандалов станет больше, и мы объясним, почему это хороший знак (честно).'),
+        ('Наказывать так, чтобы ребенок понимал за что', 'Вместо «лишу телефона до конца жизни» вы выберете последствие, которое связано с проступком и которое вам по силам выполнить. И помиритесь в тот же вечер.'),
+        ('Останавливаться за секунду до крика', 'Крик, угрозы и молчание «пока не извинишься» действуют на ребенка почти как ремень. Разберемся почему и что делать, когда очень хочется заорать.'),
+        ('Хвалить и критиковать так, чтобы ребенок слышал', '«Умничка» и «ты что, считать не умеешь?» одинаково мало чему учат. После хорошего замечания ребенку хочется не спорить, а попробовать еще раз.'),
+    ],
+    'frame': ('Вы все равно иногда будете срываться.', 'Нет, это нормально.', 'Мы покажем, как потом извиниться и помириться, не посыпая голову пеплом до пенсии.'),
+    'uncle': 'А еще за праздничным столом обязательно найдется родственник, который скажет: «Меня пороли, и я вырос нормальным». Теперь вам будет что ему ответить, причем сразу, а не в три часа ночи. Для семейного чата есть готовая шпаргалка.',
+    'who_h': 'Кто сделал курс',
+    'who': ['Наказариум — совместный курс НЭН и психологического сервиса «Балансити».',
+            'Психологи «Балансити» работают с детьми от рождения до 18 лет и с их родителями: помогают, когда ребенок не слушается, конфликтует, замкнулся или не хочет в школу, а сами родители выгорели и винят себя. В команду берут одного кандидата из пятидесяти.',
+            'Каждую главу комментирует Наталья Кисельникова, кандидат психологических наук. Мы объясняем, как устроено наказание, а как применить это к вашим утренним сборам, мультикам и урокам, можно разобрать на консультации.'],
+    'start': 'С чего начать',
+    'pro_desc': 'О супермаркете, ремне и о том, почему мы рискнули так назвать курс.',
+    'owls': '(В каждой гравюре, кстати, прячется сова. Иногда не одна.)',
+    'bar': ('Совместный курс НЭН и «Балансити» о наказании, которое учит', 'Курс НЭН и «Балансити»'),
+}
+
+def float_bar(P, href):
+    """Плавающая строка вместо россыпи кнопок: название, одна строка о курсе, одна кнопка.
+    На телефоне строка короче. Прячется, пока на экране запись к психологу."""
+    hb = HOME['bar']
+    return f'''<div class="fbar" data-fbar>
+  <div class="fbar__in">
+    <p class="fbar__txt"><span class="fbar__name">Наказариум</span><span class="fbar__line fbar__line--desk">{txt(hb[0])}</span><span class="fbar__line fbar__line--mob">{txt(hb[1])}</span></p>
+    <a class="fbar__btn" href="{href}">Начать курс</a>
+  </div>
+</div>
+'''
+
+def home_page():
+    P = ''
+    hm = HOME
+    expert = next(b for b in CH[0]['blocks'] if b['t'] == 'expert')
+    who = (f'<div class="who"><img class="who__img" src="{P}assets/img/natalia.webp" width="240" height="240" alt="Наталья Кисельникова" loading="lazy">'
+           f'<p class="who__name">{esc(expert["name"])}</p><p class="who__role">{txt(expert["role"])}</p></div>')
+    items = ''.join(f'<div class="learn__i"><h3 class="learn__h">{txt(h)}</h3><p>{txt(p)}</p></div>' for h, p in hm['items'])
+    fr = hm['frame']
+    pro = CH[0]
+    body = f'''<section class="cover-sec" aria-label="Обложка курса">
+  <figure class="cover"><div class="cover__img">
+    {picture(P, 'cover', alt='Мама с крыльями сидит с ремнем на коленях, рядом мальчик пишет пером в книге, над ними летит сова с половником', eager=True)}
+    <h1 class="cover__title">{esc(hm["title"])}</h1>
+    <p class="cover__sub">{esc(hm["sub"])}</p>
+  </div></figure>
+</section>
+<section class="sec sec--home-lead"><div class="wrap">
+  <div class="row row--home">
+    <aside class="side"><div class="joint"><p class="joint__t">{txt(hm["joint"])}</p><p class="joint__logos">{svg('nen', 'joint__nen')}<span>×</span>{svg('balansity', 'joint__bal')}</p></div></aside>
+    <div class="txt"><p class="lead">{txt(hm["lead"])}</p><p>{txt(hm["lead2"])}</p></div>
+  </div>
+</div></section>
+<section class="sec sec--learn"><div class="wrap">
+  <h2 class="h2-seo">{txt(hm["learn"])}</h2>
+  <p class="h2 h2--play">{with_acc(txt(hm["learn_big"]), hm["learn_acc"])}</p>
+  <div class="learn">{items}</div>
+  <div class="slip">
+    <div class="slip__img">{picture(P, 'ch9-sboy', sizes="(min-width:1200px) 640px, (min-width:768px) 50vw, 100vw")}</div>
+    <div class="slip__frame"><p class="slip__h">{txt(fr[0])} <span class="acc">{txt(fr[1])}</span></p><p class="slip__p">{txt(fr[2])}</p></div>
+  </div>
+  <div class="row"><div class="side side--empty"></div><div class="txt"><p class="lead">{txt(hm["uncle"])}</p></div></div>
+</div></section>
+<section class="sec sec--expert sec--who"><div class="wrap">
+  <h2 class="h2-seo">{txt(hm["who_h"])}</h2>
+  <div class="row row--expert"><aside class="side">{who}</aside>
+    <div class="txt"><p class="lead">{txt(hm["who"][0])}</p>{"".join(f"<p>{txt(p)}</p>" for p in hm["who"][1:])}</div></div>
+</div></section>
+{booking(PROLOG["bal"])}
+<section class="sec sec--start"><div class="wrap">
+  <h2 class="h2-seo">{txt(hm["start"])}</h2>
+  <a class="tile tile--wide tile--pro" href="{P}prolog/">
+    <div class="tile__img">{picture(P, pro["header"], sizes="(min-width:1200px) 864px, 100vw", anim=False)}</div>
+    <div class="tile__txt"><p class="tile__num">Пролог</p><p class="tile__title">{txt(PROLOG["h1"])}</p><p class="tile__desc">{txt(hm["pro_desc"])}</p></div>
+  </a>
+  <p class="owls">{txt(hm["owls"])}</p>
+</div></section>'''
+    return '\n'.join([head(P, 'Наказариум · Как правильно наказывать детей',
+                           'Совместный курс НЭН и психологического сервиса «Балансити» о том, как наказывать детей, чтобы они учились, а не боялись.', 'page page--home'),
+                      topbar(P, ''), '<main>', body, '</main>', footer(P), float_bar(P, f'{P}prolog/'), tail(P)])
+
 if __name__ == '__main__':
-    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(prolog_page())
+    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(home_page())
+    os.makedirs(os.path.join(ROOT, 'prolog'), exist_ok=True)
+    open(os.path.join(ROOT, 'prolog', 'index.html'), 'w', encoding='utf-8').write(prolog_page())
     for n in range(1, 10):
         d = os.path.join(ROOT, f'glava-{n}'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(chapter_page(n))
-    print('собрано: пролог и 9 глав')
+    print('собрано: главная, пролог и 9 глав')
