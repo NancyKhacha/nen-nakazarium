@@ -18,7 +18,8 @@ EAR = ("the big human ear standing on two thin bird legs: the ear TILTS clearly 
 
 FRAMES = {
     # обложка на первом экране главной (сова с ложкой — из розыгрыша, ее не трогаем)
-    'cover': [F('buckle', [44.5, 71.5, 50, 79], "the small smiling face on the belt buckle (its eyes are closed now): it OPENS BOTH EYES and glances up and to the side, still smiling", dur=6),
+    # 30.11: утвержденная обложка без ленты и картуша; пряжка перерисована от нее крупным планом
+    'cover': [F('buckle', [44.5, 71.5, 50, 79], "the buckle face opens its eyes and glances sideways", dur=6, file='cover_buckle_c.png', pad=0.15),
               F('dog', [2, 86, 13, 99], "the dog with a fish tail sleeping at the bottom left: it OPENS ONE EYE and peeks at the viewer; the head, ears and paws stay exactly where they are", dur=7, delay=-3)],
     # пролог (в торговом ряду уже моргает глаз стражника)
     'pro-ryad': [F('jug', [70, 79, 81, 97], "the jug walking on bird legs: it LIFTS ONE LEG as if taking a step; the jug body stays in place", dur=7)],

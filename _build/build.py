@@ -112,7 +112,7 @@ FR = json.load(open(os.path.join(B, 'frames.json'), encoding='utf-8')) if os.pat
 for _n in FR: AL.pop(_n, None)  # у гравюры с кадрами вырезанные слои не нужны
 
 def frame_layers(P, name):
-    return ''.join(f'<img class="fr fr--{f["kind"]}" src="{P}assets/img/fr/{f["file"]}" alt="" aria-hidden="true" loading="lazy" decoding="async" '
+    return ''.join(f'<img class="fr fr--{f["kind"]}" src="{P}assets/img/fr/{f["file"]}?v={_ver(os.path.join('assets', 'img', 'fr', f['file']))}" alt="" aria-hidden="true" loading="lazy" decoding="async" '
                    f'style="left:{f["x"]:.3f}%;top:{f["y"]:.3f}%;width:{f["w"]:.3f}%;--dur:{f["dur"]}s;--dl:{f["delay"]}s">' for f in FR.get(name, []))
 
 
@@ -120,6 +120,13 @@ import hashlib
 def _ver(path):  # метка версии в ссылке, чтобы браузер не держал старые стили после выкладки
     return hashlib.sha1(open(os.path.join(ROOT, path), 'rb').read()).hexdigest()[:8]
 VER_CSS, VER_JS = _ver('assets/site.css'), _ver('assets/site.js')
+
+_IV = {}
+def _imgver(base):
+    if base not in _IV:
+        f = os.path.join(ROOT, 'assets', 'img', base + '.webp')
+        _IV[base] = _ver(os.path.join('assets', 'img', base + '.webp')) if os.path.exists(f) else '0'
+    return _IV[base]
 
 def anim_layers(P, name):
     out = []
@@ -139,7 +146,8 @@ def picture(P, name, alt=None, sizes='100vw', eager=False, anim=True):
     if anim and name in AL: base = name + '-a'
     if not anim: an = None; base = name
     load = 'eager" fetchpriority="high' if eager else 'lazy'
-    img = (f'<img src="{P}assets/img/{base}.webp" srcset="{P}assets/img/{base}-800.webp 800w, {P}assets/img/{base}.webp {w}w" '
+    v = _imgver(base)  # метка версии: после правки гравюры браузер берет новый файл, а не старый из кэша
+    img = (f'<img src="{P}assets/img/{base}.webp?v={v}" srcset="{P}assets/img/{base}-800.webp?v={v} 800w, {P}assets/img/{base}.webp?v={v} {w}w" '
            f'sizes="{sizes}" width="{w}" height="{h}" alt="{a}" loading="{load}" decoding="async">') if base in (name, name + '-a') else \
           (f'<img src="{P}assets/img/{base}.webp" sizes="{sizes}" width="{w}" height="{h}" alt="{a}" loading="{load}" decoding="async">')
     layers = ''
@@ -634,16 +642,15 @@ def home_page():
     items = ''.join(f'<div class="learn__i"><h3 class="learn__h">{txt(h)}</h3><p>{txt(p)}</p></div>' for h, p in hm['items'])
     fr = hm['frame']
     pro = CH[0]
-    body = f'''<section class="cover-sec" aria-label="Обложка курса">
-  <figure class="cover"><div class="cover__img">
-    {picture(P, 'cover', alt='Мама с крыльями сидит с ремнем на коленях, рядом мальчик пишет пером в книге, над ними летит сова с половником', eager=True)}
-    <h1 class="cover__title">{esc(hm["title"])}</h1>
-    <p class="cover__sub">{esc(hm["sub"])}</p>
-  </div></figure>
+    body = f'''<section class="home-top">
+  <p class="home-top__logos" aria-label="НЭН и «Балансити»">{svg('nen', 'home-top__nen')}<span aria-hidden="true">×</span>{svg('balansity', 'home-top__bal')}</p>
+  <h1 class="home-top__h1">{esc(hm["title"])}</h1>
+  <p class="home-top__sub">{with_acc(txt(hm["sub"]), 'наказывать')}</p>
 </section>
+<figure class="plate plate--full plate--head cover">{picture(P, 'cover', alt='Мама с крыльями сидит с ремнем на коленях, рядом мальчик пишет пером в книге, над ними летит сова с половником', eager=True)}</figure>
 <section class="sec sec--home-lead"><div class="wrap">
   <div class="row row--home">
-    <aside class="side"><div class="joint"><p class="joint__t">{txt(hm["joint"])}</p><p class="joint__logos">{svg('nen', 'joint__nen')}<span>×</span>{svg('balansity', 'joint__bal')}</p></div></aside>
+    <aside class="side"><p class="joint__t">{txt(hm["joint"])}</p></aside>
     <div class="txt"><p class="lead">{txt(hm["lead"])}</p><p>{txt(hm["lead2"])}</p></div>
   </div>
 </div></section>
@@ -673,7 +680,7 @@ def home_page():
 </div></section>'''
     return '\n'.join([head(P, 'Наказариум · Как правильно наказывать детей',
                            'Совместный курс НЭН и психологического сервиса «Балансити» о том, как наказывать детей, чтобы они учились, а не боялись.', 'page page--home'),
-                      topbar(P, ''), '<main>', body, '</main>', footer(P), float_bar(P, f'{P}prolog/'), tail(P)])
+                      '<main>', body, '</main>', footer(P), float_bar(P, f'{P}prolog/'), tail(P)])
 
 if __name__ == '__main__':
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(home_page())

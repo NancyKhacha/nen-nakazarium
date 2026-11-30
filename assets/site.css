@@ -553,35 +553,38 @@ main > .plate--sep { margin-top: var(--sec); }
 .page--home { --player: 80px; --tabbar: 0px; --toph: 100px; }
 @media (max-width: 1199px) { .page--home { --toph: 64px; } }
 @media (max-width: 767px) { .page--home { --player: 64px; --tabbar: 0px; } }
-/* логотип в шапке появляется, когда название на обложке ушло с экрана */
-.js .page--home .top__logo { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s linear .3s; }
-.js .page--home .top.is-past .top__logo { opacity: 1; visibility: visible; transition: opacity .3s; }
-/* обложка: название в ленте, подзаголовок в картуше, как в макете «Центр»; обложка целиком помещается в экран */
-.cover { margin: 0 auto; width: min(100%, 1440px, max(720px, calc((100svh - var(--toph) - var(--player) - 32px) * 1.5))); overflow: hidden; }
-.cover__img { position: relative; container-type: inline-size; }
-.cover__title, .cover__sub {
-  position: absolute; margin: 0; display: flex; align-items: center; justify-content: center;
-  font-family: var(--old); font-weight: 400; line-height: 1; text-transform: uppercase; color: var(--ink); white-space: nowrap; pointer-events: none;
+/* первый экран главной по макету Анастасии (Фигма, 30.11): без меню; логотипы, название, подзаголовок,
+   под ними утвержденная обложка «Центр» без ленты и картуша во всю ширину */
+.home-top {
+  text-align: center; color: var(--ink);
+  padding: calc(40px + env(safe-area-inset-top, 0px)) max(var(--pad), env(safe-area-inset-right, 0px)) 56px max(var(--pad), env(safe-area-inset-left, 0px));
 }
-.cover__title { left: 18%; right: 18%; top: 11.4%; height: 9.3%; font-size: min(5vw, 72px); font-size: 5cqw; letter-spacing: .3em; padding-left: .3em; }
-.cover__sub { left: 24%; right: 24%; top: 89.4%; height: 6.5%; font-size: min(2vw, 28px); font-size: 2cqw; letter-spacing: .12em; padding-left: .12em; }
+.home-top__logos { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 0; color: var(--ink); }
+.home-top__logos span { font: 400 32px/1 var(--serif); }
+.home-top__nen, .home-top__bal { height: 40px; width: auto; display: block; }
+.home-top__h1 { font: 700 88px/88px var(--old); letter-spacing: -1.584px; text-transform: uppercase; margin: 80px 0 0; text-wrap: balance; }
+.home-top__sub { font: italic 400 48px/44px var(--serif); margin-top: 24px; text-wrap: balance; }
+.cover { margin-top: 0; }
+@media (max-width: 1199px) {
+  .home-top { padding-bottom: 40px; }
+  .home-top__nen, .home-top__bal { height: 32px; }
+  .home-top__logos span { font-size: 28px; }
+  .home-top__h1 { font-size: 64px; line-height: 64px; letter-spacing: -1.15px; margin-top: 56px; }
+  .home-top__sub { font-size: 32px; line-height: 40px; margin-top: 16px; }
+}
 @media (max-width: 767px) {
-  .cover { width: 100%; }
-  .cover__img { width: 139%; margin-left: -19.5%; }   /* на телефоне обложка крупнее: по краям уходят башня и ухо, лента и картуш целиком */
-  .cover__sub { font-size: 2.1cqw; letter-spacing: .06em; padding-left: .06em; }
+  .home-top { padding-top: calc(24px + env(safe-area-inset-top, 0px)); padding-bottom: 28px; }
+  .home-top__nen, .home-top__bal { height: 28px; }
+  .home-top__logos span { font-size: 24px; }
+  .home-top__h1 { font-size: 40px; line-height: 44px; letter-spacing: -.72px; margin-top: 40px; }
+  .home-top__sub { font-size: 24px; line-height: 32px; margin-top: 12px; }
 }
 /* лид и совместный курс */
 .sec--home-lead > .wrap { padding-top: 64px; }
 .joint__t { font-size: var(--cap); line-height: var(--cap-lh); color: var(--bakan); max-width: 320px; }
-.joint__logos { display: flex; align-items: center; gap: 16px; margin-top: 20px; color: var(--ink); }
-.joint__logos span { color: var(--ink-2); font-size: 16px; }
-.joint__nen { height: 32px; width: auto; }
-.joint__bal { height: 36px; width: auto; }
 @media (max-width: 767px) {
   .sec--home-lead > .wrap { padding-top: 32px; }
   .joint__t { font-size: 16px; line-height: 24px; max-width: none; }
-  .joint__logos { margin-top: 12px; }
-  .joint__nen { height: 24px; } .joint__bal { height: 28px; }
 }
 /* поисковый подзаголовок мелкой строкой, игровая фраза под ним крупно */
 .h2-seo { font: 400 var(--cap)/var(--cap-lh) var(--serif); color: var(--bakan); margin: 0; }
