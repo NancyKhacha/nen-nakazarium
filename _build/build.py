@@ -262,7 +262,7 @@ def footer(P):
     return f'''<footer class="foot">
   <div class="wrap foot__in">
     <p class="foot__logos">{svg('nen', 'foot__nen')}<span>×</span>{svg('balansity', 'foot__bal')}</p>
-    <p class="foot__name">Наказариум</p>
+    <p class="foot__name"><img src="{P}assets/img/logo-light.svg?v={_ver('assets/img/logo-light.svg')}" width="720" height="139" alt="Наказариум"></p>
     <p class="foot__p">Курс НЭН и&nbsp;психологов «Балансити» о&nbsp;том, как наказывать детей без ремня, крика и&nbsp;стыда.</p>
     <p class="foot__p">Реклама. ООО «…», ИНН …, erid … (маркировку пришлет «Балансити»).</p>
   </div>
@@ -670,7 +670,7 @@ def float_bar(P, href):
     hb = HOME['bar']
     return f'''<div class="fbar" data-fbar>
   <div class="fbar__in">
-    <p class="fbar__txt"><span class="fbar__name">Наказариум</span><span class="fbar__line fbar__line--desk">{txt(hb[0])}</span><span class="fbar__line fbar__line--mob">{txt(hb[1])}</span></p>
+    <p class="fbar__txt"><span class="fbar__name"><img src="{P}assets/img/logo-light.svg?v={_ver('assets/img/logo-light.svg')}" width="720" height="139" alt="Наказариум"></span><span class="fbar__line fbar__line--desk">{txt(hb[0])}</span><span class="fbar__line fbar__line--mob">{txt(hb[1])}</span></p>
     <a class="fbar__btn" href="{href}">Начать курс</a>
   </div>
 </div>
@@ -684,7 +684,7 @@ def home_page():
     pro = CH[0]
     body = f'''<section class="home-top">
   <p class="home-top__logos" aria-label="НЭН и «Балансити»">{svg('nen', 'home-top__nen')}<span aria-hidden="true">×</span>{svg('balansity', 'home-top__bal')}</p>
-  <h1 class="home-top__h1">{esc(hm["title"])}</h1>
+  <h1 class="home-top__h1"><img src="{P}assets/img/logo.svg?v={_ver('assets/img/logo.svg')}" width="720" height="139" alt="{esc(hm["title"])}"></h1>
   <p class="home-top__sub">{with_acc(txt(hm["sub"]), 'наказывать')}</p>
 </section>
 <figure class="plate plate--full plate--head cover">{picture(P, 'cover', alt='Мама с крыльями сидит с ремнем на коленях, рядом мальчик пишет пером в книге, над ними летит сова с половником', eager=True)}</figure>
