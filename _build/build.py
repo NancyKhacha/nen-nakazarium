@@ -83,7 +83,17 @@ def svg(name, cls=''):
     return s
 
 # ---------- картинки ----------
-AL = json.load(open(os.path.join(B, 'anim_layers.json'), encoding='utf-8')) if os.path.exists(os.path.join(B, 'anim_layers.json')) else {}
+# 30.11: вырезанные слои (anim.py / anim_build.py) сняты: Анастасия — «просто какие-то вырезанные куски».
+# Живые детали теперь только дорисованными кадрами (frames.py), плюс моргание стражника и часы.
+AL = {}
+# кадры живых деталей (frames.py): дорисованный Codex кадр детали вспыхивает поверх гравюры
+FR = json.load(open(os.path.join(B, 'frames.json'), encoding='utf-8')) if os.path.exists(os.path.join(B, 'frames.json')) else {}
+for _n in FR: AL.pop(_n, None)  # у гравюры с кадрами вырезанные слои не нужны
+
+def frame_layers(P, name):
+    return ''.join(f'<img class="fr fr--{f["kind"]}" src="{P}assets/img/fr/{f["file"]}" alt="" aria-hidden="true" loading="lazy" decoding="async" '
+                   f'style="left:{f["x"]:.3f}%;top:{f["y"]:.3f}%;width:{f["w"]:.3f}%;--dur:{f["dur"]}s;--dl:{f["delay"]}s">' for f in FR.get(name, []))
+
 
 import hashlib
 def _ver(path):  # метка версии в ссылке, чтобы браузер не держал старые стили после выкладки
@@ -124,7 +134,7 @@ def picture(P, name, alt=None, sizes='100vw', eager=False, anim=True):
                              f'transform-origin:{pct(h_["px"], h_["w"])} {pct(h_["py"], h_["h"])};--a0:{h_["a0"]}deg">' for h_ in an['hands'])
         elif an['type'] == 'snow':
             layers = '<div class="snow" aria-hidden="true"></div>'
-    if anim: layers = anim_layers(P, name) + layers
+    if anim: layers = anim_layers(P, name) + frame_layers(P, name) + layers
     return f'<div class="eng" style="aspect-ratio:{w}/{h}">{img}{layers}</div>'
 
 SPOT_ANIM = {'kniga': 'float', 'tablichka': 'tilt', 'klyuchi': 'swing', 'rostok': 'sway', 'varezhka': 'tap',

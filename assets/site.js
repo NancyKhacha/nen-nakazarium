@@ -40,7 +40,7 @@
     var on = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle('is-on', e.isIntersecting); });
     }, { rootMargin: '80px 0px' });
-    engs.forEach(function (t) { if (t.querySelector('.al')) on.observe(t); });
+    engs.forEach(function (t) { if (t.querySelector('.al, .fr')) on.observe(t); });
   } else engs.forEach(function (t) { t.classList.add('is-on'); });
 
   /* запись к психологу: даты от завтрашнего дня, выбор времени */

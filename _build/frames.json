@@ -1,0 +1,517 @@
+{
+"pro-ryad": [
+{
+"file": "pro-ryad-0.webp",
+"x": 67.96875,
+"y": 89.16015625,
+"w": 8.7890625,
+"kind": "hold",
+"dur": 7,
+"delay": 0
+}
+],
+"pro-tabur": [
+{
+"file": "pro-tabur-0.webp",
+"x": 70.93791281373845,
+"y": 49.800399201596804,
+"w": 3.4346103038309117,
+"kind": "hold",
+"dur": 7,
+"delay": 0
+},
+{
+"file": "pro-tabur-1.webp",
+"x": 60.56803170409511,
+"y": 29.141716566866265,
+"w": 9.04887714663144,
+"kind": "hold",
+"dur": 6,
+"delay": -3
+}
+],
+"pro-stolpA": [
+{
+"file": "pro-stolpA-0.webp",
+"x": 32.32421875,
+"y": 63.671875,
+"w": 17.7734375,
+"kind": "hold",
+"dur": 5,
+"delay": 0
+}
+],
+"pro-stolpB": [
+{
+"file": "pro-stolpB-0.webp",
+"x": 46.77734375,
+"y": 38.4765625,
+"w": 7.71484375,
+"kind": "blink",
+"dur": 4,
+"delay": 0
+}
+],
+"ch1-kompot": [
+{
+"file": "ch1-kompot-0.webp",
+"x": 77.47395833333334,
+"y": 88.4765625,
+"w": 6.184895833333334,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch1-slovo": [
+{
+"file": "ch1-slovo-0.webp",
+"x": 37.3046875,
+"y": 84.08203125,
+"w": 21.09375,
+"kind": "blink",
+"dur": 4.4,
+"delay": 0
+}
+],
+"ch1-rozgi": [
+{
+"file": "ch1-rozgi-0.webp",
+"x": 7.747395833333333,
+"y": 71.19140625,
+"w": 8.268229166666668,
+"kind": "hold",
+"dur": 5,
+"delay": 0
+}
+],
+"ch1-kovsh": [
+{
+"file": "ch1-kovsh-0.webp",
+"x": 80.078125,
+"y": 64.453125,
+"w": 11.03515625,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch2-mayatnik": [
+{
+"file": "ch2-mayatnik-0.webp",
+"x": 15.690104166666666,
+"y": 75.390625,
+"w": 13.28125,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch2-povest": [
+{
+"file": "ch2-povest-0.webp",
+"x": 0.0,
+"y": 40.72265625,
+"w": 8.88671875,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch2-galereya": [
+{
+"file": "ch2-galereya-0.webp",
+"x": 88.99739583333334,
+"y": 25.78125,
+"w": 8.854166666666668,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch2-seriya": [
+{
+"file": "ch2-seriya-0.webp",
+"x": 52.213541666666664,
+"y": 68.359375,
+"w": 9.5703125,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch2-pravila": [
+{
+"file": "ch2-pravila-0.webp",
+"x": 31.25,
+"y": 27.734375,
+"w": 9.47265625,
+"kind": "hold",
+"dur": 5,
+"delay": 0
+}
+],
+"ch3-sud": [
+{
+"file": "ch3-sud-0.webp",
+"x": 80.92447916666666,
+"y": 10.3515625,
+"w": 7.291666666666667,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch3-chelobitnaya": [
+{
+"file": "ch3-chelobitnaya-0.webp",
+"x": 6.73828125,
+"y": 66.30859375,
+"w": 9.1796875,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch3-vesy": [
+{
+"file": "ch3-vesy-0.webp",
+"x": 14.583333333333334,
+"y": 5.2734375,
+"w": 8.3984375,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch3-svidetel": [
+{
+"file": "ch3-svidetel-0.webp",
+"x": 80.14322916666666,
+"y": 66.50390625,
+"w": 5.859375,
+"kind": "hold",
+"dur": 5,
+"delay": 0
+}
+],
+"ch3-prigovor": [
+{
+"file": "ch3-prigovor-0.webp",
+"x": 17.28515625,
+"y": 72.16796875,
+"w": 8.59375,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch4-fiziolog": [
+{
+"file": "ch4-fiziolog-0.webp",
+"x": 43.359375,
+"y": 21.484375,
+"w": 14.2578125,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch4-krik": [
+{
+"file": "ch4-krik-0.webp",
+"x": 82.71484375,
+"y": 12.5,
+"w": 16.9921875,
+"kind": "hold",
+"dur": 5,
+"delay": 0
+}
+],
+"ch4-buka": [
+{
+"file": "ch4-buka-0.webp",
+"x": 64.453125,
+"y": 11.42578125,
+"w": 9.66796875,
+"kind": "hold",
+"dur": 5,
+"delay": 0
+}
+],
+"ch4-molchanka": [
+{
+"file": "ch4-molchanka-0.webp",
+"x": 47.16796875,
+"y": 24.90234375,
+"w": 20.703125,
+"kind": "hold",
+"dur": 7,
+"delay": 0
+}
+],
+"ch4-uslovnaya": [
+{
+"file": "ch4-uslovnaya-0.webp",
+"x": 25.390625,
+"y": 27.1484375,
+"w": 8.10546875,
+"kind": "blink",
+"dur": 5,
+"delay": 0
+}
+],
+"ch4-priruchit": [
+{
+"file": "ch4-priruchit-0.webp",
+"x": 77.34375,
+"y": 31.640625,
+"w": 11.067708333333332,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch5-bashnya": [
+{
+"file": "ch5-bashnya-0.webp",
+"x": 78.125,
+"y": 27.1484375,
+"w": 15.625,
+"kind": "hold",
+"dur": 7,
+"delay": 0
+}
+],
+"ch5-koleso": [
+{
+"file": "ch5-koleso-0.webp",
+"x": 43.09895833333333,
+"y": 41.50390625,
+"w": 10.286458333333332,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch5-zhitie": [
+{
+"file": "ch5-zhitie-0.webp",
+"x": 55.95703125,
+"y": 32.71484375,
+"w": 32.12890625,
+"kind": "hold",
+"dur": 5,
+"delay": 0
+}
+],
+"ch5-stena": [
+{
+"file": "ch5-stena-0.webp",
+"x": 1.3020833333333335,
+"y": 0.0,
+"w": 24.479166666666664,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch5-final": [
+{
+"file": "ch5-final-0.webp",
+"x": 81.51041666666666,
+"y": 48.73046875,
+"w": 11.5234375,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch6-pravda": [
+{
+"file": "ch6-pravda-0.webp",
+"x": 85.28645833333334,
+"y": 56.15234375,
+"w": 4.296875,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch6-eva": [
+{
+"file": "ch6-eva-0.webp",
+"x": 40.29947916666667,
+"y": 84.27734375,
+"w": 14.2578125,
+"kind": "hold",
+"dur": 5,
+"delay": 0
+}
+],
+"ch6-taimaut": [
+{
+"file": "ch6-taimaut-0.webp",
+"x": 66.9921875,
+"y": 49.4140625,
+"w": 9.1796875,
+"kind": "hold",
+"dur": 6,
+"delay": -2
+}
+],
+"ch6-gramota": [
+{
+"file": "ch6-gramota-0.webp",
+"x": 46.6796875,
+"y": 74.51171875,
+"w": 5.859375,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch6-lego": [
+{
+"file": "ch6-lego-0.webp",
+"x": 83.52864583333334,
+"y": 49.609375,
+"w": 9.375,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch7-povest": [
+{
+"file": "ch7-povest-0.webp",
+"x": 79.62239583333334,
+"y": 74.90234375,
+"w": 8.723958333333332,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch7-stud": [
+{
+"file": "ch7-stud-0.webp",
+"x": 82.2265625,
+"y": 70.60546875,
+"w": 7.12890625,
+"kind": "ring",
+"dur": 5,
+"delay": 0
+}
+],
+"ch7-tri": [
+{
+"file": "ch7-tri-0.webp",
+"x": 77.17678100263852,
+"y": 76.75675675675676,
+"w": 7.651715039577836,
+"kind": "hold",
+"dur": 7,
+"delay": 0
+}
+],
+"ch7-okno": [
+{
+"file": "ch7-okno-0.webp",
+"x": 37.40234375,
+"y": 40.0390625,
+"w": 7.12890625,
+"kind": "blink",
+"dur": 5,
+"delay": 0
+}
+],
+"ch8-onfim": [
+{
+"file": "ch8-onfim-0.webp",
+"x": 54.361979166666664,
+"y": 68.1640625,
+"w": 7.8125,
+"kind": "hold",
+"dur": 7,
+"delay": 0
+}
+],
+"ch8-gromko": [
+{
+"file": "ch8-gromko-0.webp",
+"x": 67.578125,
+"y": 72.75390625,
+"w": 11.5234375,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch8-penicillin": [
+{
+"file": "ch8-penicillin-0.webp",
+"x": 76.04166666666666,
+"y": 54.1015625,
+"w": 8.0078125,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch8-poklon": [
+{
+"file": "ch8-poklon-0.webp",
+"x": 76.953125,
+"y": 57.91015625,
+"w": 7.8125,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch9-sboy": [
+{
+"file": "ch9-sboy-0.webp",
+"x": 38.8671875,
+"y": 75.48828125,
+"w": 9.244791666666668,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch9-bak": [
+{
+"file": "ch9-bak-0.webp",
+"x": 11.783854166666668,
+"y": 68.26171875,
+"w": 7.6171875,
+"kind": "hold",
+"dur": 6,
+"delay": 0
+}
+],
+"ch9-izvinenie": [
+{
+"file": "ch9-izvinenie-0.webp",
+"x": 60.286458333333336,
+"y": 80.95703125,
+"w": 4.296875,
+"kind": "hold",
+"dur": 7,
+"delay": 0
+}
+],
+"ch9-indulgencia": [
+{
+"file": "ch9-indulgencia-0.webp",
+"x": 42.96875,
+"y": 69.62890625,
+"w": 9.9609375,
+"kind": "hold",
+"dur": 5,
+"delay": 0
+}
+]
+}
