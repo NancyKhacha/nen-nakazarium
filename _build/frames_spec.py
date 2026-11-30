@@ -23,19 +23,19 @@ FRAMES = {
     # пролог (в торговом ряду уже моргает глаз стражника)
     'pro-ryad': [F('jug', [70, 79, 81, 97], "the jug walking on bird legs: it LIFTS ONE LEG as if taking a step; the jug body stays in place", dur=7)],
     'pro-tabur': [F('cat-eye', [69, 44.5, 80.5, 53], "the small striped cat sleeping curled up on the round stool: it OPENS ONE EYE and peeks at the viewer with a sly look", dur=7),
-                  F('ear', [55, 32, 65, 58], EAR, dur=6, delay=-3)],
+                  F('fan', [57, 6, 79, 40], "the feather fan swings (fanning the boy)", kind='alt', dur=1.4, file='pro-tabur_fan_c.png')],
     'pro-stolpA': [F('kick', [38, 64, 54, 84], "the screaming child lying on the ground: the foot he kicks up in the air is raised noticeably HIGHER, mid-kick", dur=5)],
     'pro-stolpB': [F('eye', [38, 29, 49, 41], "the guard whose head is one huge eye in a helmet: the big eye CLOSES (the eyelid comes down, a blink)", kind='blink', dur=4)],
     # глава 1
     'ch1-kompot': [F('cat', [81, 76, 100, 97], "the striped cat at the bottom right: it STICKS OUT ITS TONGUE and licks the spilled compote, eyes half closed with pleasure", dur=6)],
     'ch1-slovo': [F('eye', [41, 84, 57, 97], "the big eye among the tree roots at the bottom: the eye CLOSES (the eyelid comes down, a blink)", kind='blink', dur=4.4)],
     'ch1-rozgi': [F('teapot', [1, 70, 15, 93], "the teapot walking on legs at the bottom left: its LID POPS UP a little and a small puff of steam comes out", dur=5)],
-    'ch1-kovsh': [F('ear', [80, 63, 92, 80], EAR, dur=6)],
+    'ch1-kovsh': [F('imp', [63, 12, 74, 34], "the hairy creature on the shelf turns its head and grins", dur=6, file='ch1-kovsh_imp_c.png')],
     # глава 2
     'ch2-mayatnik': [F('cat', [13, 78, 31, 95], "the striped cat walking on the floor: it TURNS ITS HEAD toward the viewer and its tail curls up higher", dur=6)],
-    'ch2-povest': [F('ear', [0, 35, 10, 53], EAR, dur=6)],
-    'ch2-galereya': [F('ear', [89, 25, 98, 44], EAR, dur=6)],
-    'ch2-seriya': [F('ear', [53.5, 69, 61.5, 85], EAR, dur=6)],
+    'ch2-povest': [F('pendulum', [42, 3, 60, 46], "the belt pendulum swings", kind='alt', dur=2.6, file='ch2-povest_pendulum_c.png')],
+    'ch2-galereya': [F('heart', [11, 55, 20, 70], "the hugged heart beats", kind='ring', dur=3.2, file='ch2-galereya_heart_c.png')],
+    'ch2-seriya': [F('box', [49, 34, 58, 50], "the box head's lid flips open", dur=6, file='ch2-seriya_box_c.png')],
     'ch2-pravila': [F('clock', [30, 26, 43, 42], "the clock with a face that the mother holds: its EYES LOOK UP AND TO THE SIDE (the pupils move), its mouth opens a little wider", dur=5)],
     # глава 3
     'ch3-sud': [F('tears1', [42.5, 47, 51.5, 63], "tears roll lower", kind='seqa', dur=2.4, file='ch3-sud_tears1_c.png'),
@@ -62,7 +62,7 @@ FRAMES = {
     # глава 6
     'ch6-pravda': [F('cat', [83, 54.5, 94.5, 71.5], "the fat cat sitting under the scales: it LICKS ITS LIPS, tongue out, eyes squinting with pleasure", dur=6)],
     'ch6-eva': [F('hedgehog', [40, 85.5, 53.5, 96.5], "the hedgehog at the bottom: it LIFTS ITS NOSE up and sniffs, its spikes rise a little", dur=5)],
-    'ch6-taimaut': [F('ear-tilt', [70, 49.5, 75.5, 58.5], EAR, dur=6, delay=-2)],
+    'ch6-taimaut': [F('teddy', [80, 26, 97, 58], "the teddy bear waves its paw", dur=6, delay=-2, file='ch6-taimaut_teddy_c.png', pad=0.15)],
     'ch6-gramota': [F('cat', [40, 70, 54, 83], "the spotted cat sitting at the bottom: it LICKS ITS LIPS with the tip of its tongue, still looking up", dur=6)],
     'ch6-lego': [F('cat', [83, 50, 97, 66], "the thin cat sitting at the right: its EARS go back flat and its eyes narrow, annoyed", dur=6)],
     # глава 7
