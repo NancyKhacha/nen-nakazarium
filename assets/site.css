@@ -692,10 +692,10 @@ main > .plate--sep { margin-top: var(--sec); }
 .hunt__count { display: flex; align-items: center; gap: 16px; font: 400 var(--m)/var(--m-lh) var(--old); padding-bottom: 28px; border-bottom: 1px solid rgba(248, 237, 215, .3); }
 .hunt__count b { font-weight: 400; color: var(--on-dark-2); }
 .hunt__owl { width: 48px; height: 48px; flex: none; color: var(--paper); }
-.hunt__rh { font-size: 16px; line-height: 24px; color: var(--on-dark-2); margin-top: 28px; }
-.hunt__rules { list-style: none; counter-reset: r; padding: 0; margin: 12px 0 0; display: grid; gap: 16px; }
-.hunt__rules li { counter-increment: r; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; font-size: 16px; line-height: 24px; }
-.hunt__rules li::before { content: counter(r); font: 400 28px/24px var(--old); color: var(--on-dark-2); }
+.hunt__rh { font-size: 20px; line-height: 32px; color: var(--on-dark-2); margin-top: 28px; }
+.hunt__rules { list-style: none; counter-reset: r; padding: 0; margin: 12px 0 0; display: grid; gap: 20px; }
+.hunt__rules li { counter-increment: r; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 8px; font-size: var(--t); line-height: var(--t-lh); }
+.hunt__rules li::before { content: counter(r); font: 400 32px/32px var(--old); color: var(--on-dark-2); }
 .hunt__hint { font-size: 16px; line-height: 24px; color: var(--on-dark-2); margin-top: 24px; font-style: italic; }
 .hunt :focus-visible { outline-color: var(--paper); }
 @media (max-width: 1199px) { .hunt__in { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 72px; padding-bottom: 72px; } }
@@ -703,6 +703,8 @@ main > .plate--sep { margin-top: var(--sec); }
   .hunt__in { padding-top: 56px; padding-bottom: 56px; gap: 36px; }
   .hunt__p--lead { margin-top: 20px !important; }
   .hunt__owl { width: 40px; height: 40px; }
+  .hunt__rh { font-size: 16px; line-height: 24px; }
+  .hunt__rules li::before { font-size: 28px; line-height: 24px; }
 }
 /* «на этой странице вы нашли N из M сов» перед следующей главой и над оглавлением */
 .owl-left { font-size: 16px; line-height: 24px; color: var(--ink-2); max-width: 736px; }
