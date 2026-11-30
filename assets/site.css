@@ -269,7 +269,7 @@ main > .plate--sep { margin-top: var(--sec); }
 @media (max-width: 1199px) { .bal-mark { width: 160px; } }
 
 /* коробки: определения, шпаргалка */
-.box { background: var(--paper-2); border-radius: 16px; padding: 36px 40px; }
+.box { border: 1px solid var(--ink); box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--ink); padding: 44px 48px 40px; }  /* 30.11: плашки в курсе двойной рамкой, как на главной, без светлой заливки */
 .defs { display: grid; gap: 24px; }
 .def__term { font: 400 var(--m)/var(--m-lh) var(--old); color: var(--bakan); margin-bottom: 6px; }
 .share__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -277,7 +277,7 @@ main > .plate--sep { margin-top: var(--sec); }
 .js .share.can-share [data-share] { display: inline-flex; }
 .js .share.can-share [data-share-alt] { display: none; }
 .share .btn svg { width: 18px; height: 18px; }
-@media (max-width: 767px) { .box { padding: 20px; } }
+@media (max-width: 767px) { .box { padding: 28px 24px 24px; } }
 
 /* летопись */
 .chron__h { font: 400 var(--l)/var(--l-lh) var(--old); color: var(--bakan); margin: 0 0 8px; letter-spacing: -1.2px; }
