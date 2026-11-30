@@ -109,6 +109,14 @@ def svg(name, cls=''):
 AL = {}
 # кадры живых деталей (frames.py): дорисованный Codex кадр детали вспыхивает поверх гравюры
 FR = json.load(open(os.path.join(B, 'frames.json'), encoding='utf-8')) if os.path.exists(os.path.join(B, 'frames.json')) else {}
+# охота на сов (30.11): где сидят совы, в процентах гравюры (owls.py); пятидесятая — в блоке записи к психологу
+OWLS = json.load(open(os.path.join(B, 'owls.json'), encoding='utf-8'))
+OWL_TOTAL = sum(len(v) for v in OWLS.values()) + 1
+
+def owl_hits(name):
+    return ''.join(f'<button type="button" class="owl-hit" data-owl="{name}-{k}" aria-label="Сова" '
+                   f'style="left:{b[0]:.2f}%;top:{b[1]:.2f}%;width:{b[2] - b[0]:.2f}%;height:{b[3] - b[1]:.2f}%"></button>'
+                   for k, b in enumerate(OWLS.get(name, [])))
 for _n in FR: AL.pop(_n, None)  # у гравюры с кадрами вырезанные слои не нужны
 
 def frame_layers(P, name):
@@ -163,7 +171,7 @@ def picture(P, name, alt=None, sizes='100vw', eager=False, anim=True):
                              f'transform-origin:{pct(h_["px"], h_["w"])} {pct(h_["py"], h_["h"])};--a0:{h_["a0"]}deg">' for h_ in an['hands'])
         elif an['type'] == 'snow':
             layers = '<div class="snow" aria-hidden="true"></div>'
-    if anim: layers = anim_layers(P, name) + frame_layers(P, name) + layers
+    if anim: layers = anim_layers(P, name) + frame_layers(P, name) + layers + owl_hits(name)
     return f'<div class="eng" style="aspect-ratio:{w}/{h}">{img}{layers}</div>'
 
 SPOT_ANIM = {'kniga': 'float', 'tablichka': 'tilt', 'klyuchi': 'swing', 'rostok': 'sway', 'varezhka': 'tap',
@@ -193,21 +201,23 @@ def head(P, title, desc, cls):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{SITE_URL}assets/og.jpg">
-<link rel="icon" href="{P}assets/img/favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="{P}assets/img/favicon.png?v={_ver('assets/img/favicon.png')}">
+<link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <link rel="stylesheet" href="{P}assets/site.css?v={VER_CSS}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="{cls}">
+<body class="{cls}" data-owls-total="{OWL_TOTAL}">
 '''
 
 def topbar(P, where):
     return f'''<header class="top">
   <div class="top__in">
-    <a class="top__logo" href="{P or './'}" aria-label="Наказариум, на главную"><img src="{P}assets/img/logo.webp" width="720" height="226" alt="Наказариум"></a>
+    <a class="top__logo" href="{P or './'}" aria-label="Наказариум, на главную"><img src="{P}assets/img/logo.svg?v={_ver('assets/img/logo.svg')}" width="720" height="139" alt="Наказариум"></a>
     <span class="top__where">{esc(where)}</span>
+    <button type="button" class="owlc" data-owl-counter aria-label="Охота на сов: правила и сколько найдено">Совы <b data-owl-n>0</b> из {OWL_TOTAL}</button>
     <nav class="top__nav">
       <a class="top__link" href="{P}prolog/#oglavlenie">Все главы</a>
       <a class="btn btn--bal" href="#zapis">Записаться к психологу</a>
@@ -219,7 +229,7 @@ def topbar(P, where):
 MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
 SHORT = ['янв', 'февр', 'марта', 'апр', 'мая', 'июня', 'июля', 'авг', 'сент', 'окт', 'нояб', 'дек']
 DOW = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс']
-def booking(bal):
+def booking(bal, P='../'):
     d0 = datetime.date.today() + datetime.timedelta(days=1)
     days = [d0 + datetime.timedelta(days=i) for i in range(6)]
     cells = ''.join(f'<button type="button" class="cell{" is-on" if i == 0 else ""}" data-date="{d.isoformat()}" aria-pressed="{"true" if i == 0 else "false"}">'
@@ -236,6 +246,7 @@ def booking(bal):
     </div>
     <div class="book__widget" data-book>
       <p class="book__price"><b>1&nbsp;800&nbsp;₽</b> <s>5&nbsp;000&nbsp;₽</s></p>
+      <button type="button" class="owl-hit owl-hit--book" data-owl="zapis" aria-label="Сова"><img src="{P}assets/img/owl50.webp" width="240" height="240" alt="" loading="lazy" decoding="async"></button>
       <p class="book__lbl">Дата</p>
       <div class="cells cells--dates" data-dates>{cells}</div>
       <p class="book__lbl">Время, по вашему часовому поясу</p>
@@ -283,8 +294,35 @@ def tabbar(P):
 </nav>
 '''
 
+OWL_RULES = ('В гравюрах Наказариума прячутся {n} сов. Одна сидит на обложке, остальные разбросаны по прологу и главам, '
+             'а одна караулит запись к психологу. Заметили сову — нажмите на нее, и она засчитается. '
+             'Найдете всех — получите грамоту искателя с личным номером. Выложите ее скриншот в комментарии к посту о розыгрыше.')
+GRAMOTA = 'Податель сего сыскал в Наказариуме всех {n} сов, ни единой не пропустив, и тем явил, что курс прочел от корки до корки.'
+
+def owl_dialog():
+    return f'''<div class="owld" data-owl-dialog hidden>
+  <div class="owld__box" role="dialog" aria-modal="true" aria-labelledby="owld-h">
+    <button type="button" class="owld__x" data-owl-close aria-label="Закрыть">×</button>
+    <div data-owl-rules>
+      <p class="owld__h" id="owld-h">Найдите всех сов</p>
+      <p class="owld__p">{txt(OWL_RULES.format(n=OWL_TOTAL))}</p>
+      <p class="owld__n">Найдено: <b data-owl-n>0</b> из {OWL_TOTAL}</p>
+      <p class="owld__small">Найденные совы запоминаются в этом браузере.</p>
+    </div>
+    <div class="owld__gram" data-owl-gramota hidden>
+      <p class="owld__title">Грамота искателя сов</p>
+      <p class="styl">{txt(GRAMOTA.format(n=OWL_TOTAL), True)}</p>
+      <p class="owld__code">Номер искателя: <b data-owl-code></b></p>
+      <p class="owld__date" data-owl-date></p>
+      <p class="owld__small">Сделайте скриншот и выложите его в комментарии к посту о розыгрыше.</p>
+    </div>
+  </div>
+</div>
+<div class="owlt" data-owl-toast role="status" aria-live="polite" hidden></div>
+'''
+
 def tail(P):
-    return f'<script src="{P}assets/site.js?v={VER_JS}" defer></script>\n</body>\n</html>\n'
+    return owl_dialog() + f'<script src="{P}assets/site.js?v={VER_JS}" defer></script>\n</body>\n</html>\n'
 
 def tile(P, n, wide=False, cls=''):
     c = CH[n]
@@ -507,7 +545,7 @@ def chapter_page(n):
     h.append(render_body(P, n))
     h.append(booking(c['bal']))
     if n < 9:
-        h.append(f'<section class="sec sec--next" aria-label="Следующая глава"><div class="wrap">{tile(P, n + 1, wide=True)}</div></section>')
+        h.append(f'<section class="sec sec--next" aria-label="Следующая глава"><div class="wrap"><p class="owl-left" data-owl-left hidden></p>{tile(P, n + 1, wide=True)}</div></section>')
     h.append('</main>')
     h.append(footer(P))
     h.append(player(P, f'glava-{n}', 'Аудиоверсия главы'))
@@ -591,6 +629,7 @@ def prolog_page():
 {booking(pr["bal"])}
 <section class="sec sec--toc" id="oglavlenie"><div class="wrap">
   <h2 class="h2 h2--i">{txt(pr["toc"], True)}</h2>
+  <p class="owl-left" data-owl-left hidden></p>
   <div class="tiles">{tiles}</div>
 </div></section>'''
     return '\n'.join([head(P, 'Пролог · Наказариум', 'Почему НЭН, издание, которое против ремня, решило научить вас наказывать детей.', 'page page--prolog'),
@@ -673,7 +712,7 @@ def home_page():
     <p>{txt(hm["bridge"])}</p>
   </div></div>
 </div></section>
-{booking(PROLOG["bal"])}
+{booking(PROLOG["bal"], P)}
 <section class="sec sec--start"><div class="wrap">
   <h2 class="h2-seo">{txt(hm["start"])}</h2>
   <a class="tile tile--wide tile--pro" href="{P}prolog/">

@@ -163,4 +163,71 @@
       navigator.mediaSession.metadata = new MediaMetadata({ title: document.title.split(' · ')[0], artist: 'Наказариум · НЭН × «Балансити»' });
     }
   }
+
+  /* охота на сов (30.11): нажали на сову — она засчитана; номер находки личный, по порядку,
+     поэтому «последнюю сову» нельзя найти, прыгнув в конец по оглавлению. Прогресс — в этом браузере. */
+  (function () {
+    var TOTAL = parseInt(document.body.dataset.owlsTotal || '0', 10); if (!TOTAL) return;
+    var KEY = 'nkz-owls';
+    var st = { found: {}, n: 0, code: '', done: '' };
+    try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.found) st = o; } } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    var hits = $$('[data-owl]'), dlg = $('[data-owl-dialog]'), toast = $('[data-owl-toast]'), tt;
+    function say(t) { if (!toast) return; toast.textContent = t; toast.hidden = false; toast.classList.remove('is-on'); void toast.offsetWidth; toast.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('is-on'); }, 2600); }
+    /* совы этой страницы, кроме той, что в блоке записи: для мягкого замка перед следующей главой */
+    var pageIds = []; hits.forEach(function (h) { var id = h.dataset.owl; if (id !== 'zapis' && pageIds.indexOf(id) < 0) pageIds.push(id); });
+    function render() {
+      $$('[data-owl-n]').forEach(function (e) { e.textContent = st.n; });
+      hits.forEach(function (h) { h.classList.toggle('is-found', !!st.found[h.dataset.owl]); });
+      var got = pageIds.filter(function (id) { return st.found[id]; }).length, left = pageIds.length - got;
+      $$('[data-owl-left]').forEach(function (e) {
+        if (!pageIds.length) { e.hidden = true; return; }
+        e.hidden = false;
+        e.textContent = left ? 'На этой странице вы нашли ' + got + ' из ' + pageIds.length + ' сов. ' + (left === 1 ? 'Еще одна прячется' : 'Еще ' + left + ' прячутся') + ' в гравюрах выше.'
+                             : 'Все совы этой страницы найдены. Можно идти дальше.';
+        e.classList.toggle('is-done', !left);
+      });
+      var c = $('[data-owl-counter]'); if (c) c.classList.toggle('is-done', st.n >= TOTAL);
+    }
+    function code() {
+      var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '', r = new Uint8Array(6);
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(r); else for (var i = 0; i < 6; i++) r[i] = Math.random() * 256;
+      for (var j = 0; j < 6; j++) out += A[r[j] % A.length];
+      return out.slice(0, 3) + '-' + out.slice(3);
+    }
+    function open(showGram) {
+      if (!dlg) return;
+      var g = $('[data-owl-gramota]', dlg), ru = $('[data-owl-rules]', dlg);
+      var full = st.n >= TOTAL;
+      g.hidden = !(full && showGram !== false); ru.hidden = !g.hidden;
+      if (full) { $('[data-owl-code]', dlg).textContent = st.code; $('[data-owl-date]', dlg).textContent = st.done; }
+      dlg.hidden = false; document.documentElement.classList.add('owl-open');
+      var x = $('[data-owl-close]', dlg); if (x) x.focus();
+    }
+    function close() { if (dlg) { dlg.hidden = true; document.documentElement.classList.remove('owl-open'); } }
+    hits.forEach(function (h) {
+      h.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var id = h.dataset.owl;
+        if (st.found[id]) { say('Эту сову вы уже нашли. ' + st.n + ' из ' + TOTAL); return; }
+        st.n += 1; st.found[id] = st.n;
+        if (st.n >= TOTAL && !st.code) {
+          st.code = code();
+          var d = new Date(); st.done = d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ' года';
+        }
+        save(); render();
+        h.classList.add('is-new'); setTimeout(function () { h.classList.remove('is-new'); }, 900);
+        try { document.dispatchEvent(new CustomEvent('nkz:owl', { detail: { id: id, n: st.n, total: TOTAL } })); } catch (er) {}
+        if (window.ym && window.NKZ_YM) { try { ym(window.NKZ_YM, 'reachGoal', st.n >= TOTAL ? 'owls_all' : 'owl', { n: st.n }); } catch (er) {} }
+        if (st.n >= TOTAL) { say('Все ' + TOTAL + ' сов найдены!'); setTimeout(function () { open(true); }, 700); }
+        else say('Сова найдена! ' + st.n + ' из ' + TOTAL);
+      });
+    });
+    $$('[data-owl-counter]').forEach(function (c) { c.addEventListener('click', function () { open(true); }); });
+    if (dlg) {
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-owl-close]')) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dlg.hidden) close(); });
+    }
+    render();
+  })();
 })();

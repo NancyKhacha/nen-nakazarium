@@ -98,7 +98,7 @@ button { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: 16px;
   padding: 0 max(var(--pad), env(safe-area-inset-right, 0px)) 0 max(var(--pad), env(safe-area-inset-left, 0px));
 }
-.top__logo img { width: 190px; }
+.top__logo img { width: 220px; }  /* 30.11: лого с двумя совами и ремнем, фрактура */
 .top__logo:hover { color: inherit; }
 .top__where { font-size: 16px; line-height: 24px; color: var(--ink-2); }
 .top__nav { margin-left: auto; display: flex; align-items: center; gap: 38px; font-size: 16px; line-height: 24px; }
@@ -116,7 +116,7 @@ button { font: inherit; color: inherit; }
 .btn--ghost { border-color: var(--line); }
 @media (max-width: 1199px) {
   .top__in { height: 64px; }
-  .top__logo img { width: 140px; }
+  .top__logo img { width: 168px; }
   .top__nav { gap: 28px; }
 }
 @media (max-width: 767px) {
@@ -651,6 +651,65 @@ main > .plate--sep { margin-top: var(--sec); }
   .fbar__line--mob { display: block; font-size: 12px; line-height: 16px; }
   .fbar__btn { padding: 8px 16px; }
 }
+
+/* ---------- охота на сов (30.11) ---------- */
+/* невидимая зона нажатия над совой; курсор не меняется, чтобы сов не находили наведением мыши */
+.owl-hit { position: absolute; z-index: 3; padding: 0; margin: 0; border: 0; background: transparent; cursor: inherit; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.owl-hit::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+.owl-hit.is-found::after { content: ''; position: absolute; inset: -6px; border: 2px solid var(--bakan); border-radius: 50%; opacity: .85; pointer-events: none; }
+.owl-hit.is-new::after { animation: owl-pop .8s cubic-bezier(.2, .7, .2, 1); }
+@keyframes owl-pop { from { transform: scale(.5); opacity: 0; } to { transform: none; opacity: .85; } }
+.owl-hit:focus-visible { outline: 2px solid var(--bakan); outline-offset: 4px; }
+/* пятидесятая сова сидит на блоке записи, справа от цены */
+.book__widget { position: relative; }
+.owl-hit--book { right: -8px; top: -64px; width: 96px; height: 96px; border-radius: 0; }
+.owl-hit--book img { width: 100%; height: 100%; display: block; }
+.owl-hit--book.is-found::after { border-color: var(--paper); border-radius: 50%; }
+@media (max-width: 767px) { .owl-hit--book { width: 72px; height: 72px; top: -44px; right: -4px; } }
+/* счетчик в шапке */
+.owlc { margin-left: auto; border: 0; background: transparent; padding: 6px 0; font: 400 16px/24px var(--serif); color: var(--ink-2); cursor: pointer; }
+.owlc b { font-weight: 400; color: var(--bakan); }
+.owlc:hover { color: var(--ink); }
+.owlc.is-done b { color: var(--blue); }
+.owlc + .top__nav { margin-left: 38px; }
+@media (max-width: 767px) {
+  .owlc { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); font-size: 12px; line-height: 16px; }
+}
+/* «на этой странице вы нашли N из M сов» перед следующей главой и над оглавлением */
+.owl-left { font-size: 16px; line-height: 24px; color: var(--ink-2); max-width: 736px; }
+.owl-left.is-done { color: var(--blue); }
+.sec--toc > .wrap > .owl-left { margin-top: 24px; }
+/* подсказка «Сова найдена!» */
+.owlt {
+  position: fixed; left: 50%; z-index: 55; bottom: calc(var(--player) + var(--tabbar) + 16px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  background: var(--ink); color: var(--paper); padding: 12px 20px; border-radius: 12px; font-size: 16px; line-height: 24px; white-space: nowrap;
+  transition: opacity .3s, transform .3s cubic-bezier(.2, .7, .2, 1);
+}
+.owlt.is-on { opacity: 1; transform: translate(-50%, 0); }
+/* окно с правилами и грамотой: двойная рамка, как плашки курса */
+.owld { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(43, 34, 28, .5); }
+.owld[hidden] { display: none; }
+.owl-open { overflow: hidden; }
+.owld__box {
+  position: relative; width: 100%; max-width: 600px; max-height: calc(100svh - 32px); overflow: auto;
+  background: var(--paper); border: 1px solid var(--ink); box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--ink);
+  padding: 48px 48px 40px;
+}
+.owld__box > div > * + * { margin-top: 16px; }
+.owld__x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; background: transparent; font: 400 28px/40px var(--serif); color: var(--ink-2); cursor: pointer; border-radius: 12px; }
+.owld__x:hover { color: var(--ink); }
+.owld__h, .owld__title { font: 400 var(--l)/var(--l-lh) var(--old); letter-spacing: -1px; }
+.owld__title { color: var(--bakan); text-align: center; }
+.owld__p { font-size: 20px; line-height: 32px; }
+.owld__n { font: 400 var(--m)/var(--m-lh) var(--old); }
+.owld__n b { font-weight: 400; color: var(--bakan); }
+.owld__code { font: 400 var(--m)/var(--m-lh) var(--old); text-align: center; }
+.owld__code b { font-weight: 400; color: var(--bakan); letter-spacing: .06em; }
+.owld__date { font-size: 16px; line-height: 24px; color: var(--ink-2); text-align: center; }
+.owld__small { font-size: 16px; line-height: 24px; color: var(--ink-2); }
+.owld__gram .styl { text-align: center; }
+@media (max-width: 767px) { .owld__box { padding: 36px 24px 28px; } .owld__p { font-size: 16px; line-height: 24px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
