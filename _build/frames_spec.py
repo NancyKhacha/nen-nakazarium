@@ -25,7 +25,8 @@ FRAMES = {
     'pro-ryad': [F('jug', [70, 79, 81, 97], "the jug walking on bird legs: it LIFTS ONE LEG as if taking a step; the jug body stays in place", dur=7)],
     'pro-tabur': [F('cat-eye', [69, 44.5, 80.5, 53], "the small striped cat sleeping curled up on the round stool: it OPENS ONE EYE and peeks at the viewer with a sly look", dur=7),
                   F('fan', [57, 6, 79, 40], "the feather fan swings (fanning the boy)", kind='alt', dur=1.4, file='pro-tabur_fan_c.png')],
-    'pro-stolpA': [F('kick', [38, 64, 54, 84], "the screaming child lying on the ground: the foot he kicks up in the air is raised noticeably HIGHER, mid-kick", dur=5)],
+    # 30.11: нога перерисована крупным планом, плотной штриховкой (первая вышла светлой, «полупрозрачной»)
+    'pro-stolpA': [F('kick', [36, 58, 56, 86], "the child kicks his leg higher", dur=5, file='pro-stolpA_kick2b_c.png', pad=0.15)],
     'pro-stolpB': [F('eye', [38, 29, 49, 41], "the guard whose head is one huge eye in a helmet: the big eye CLOSES (the eyelid comes down, a blink)", kind='blink', dur=4)],
     # глава 1
     'ch1-kompot': [F('cat', [81, 76, 100, 97], "the striped cat at the bottom right: it STICKS OUT ITS TONGUE and licks the spilled compote, eyes half closed with pleasure", dur=6)],
