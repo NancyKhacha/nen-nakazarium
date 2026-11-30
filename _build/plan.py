@@ -33,17 +33,18 @@ FACT = {
     9: (0, '70%', 'времени даже у благополучных мам и малышей уходит на рассогласования'),
 }
 
-# виньетки Codex: (абзац, имя). Стоят у абзаца, к которому относятся, и не ближе ~1100 знаков к другой картинке
+# виньетки Codex: (абзац, имя). Только там, где без них долго нет ни одной гравюры, по одной на такой участок.
+# 30.11: Анастасия — «слишком много мелочей», на телефоне рвут повествование; остальные 14 сняты (файлы остались)
 SPOTS = {
-    1: [(12, 'ch1-spot-kniga'), (16, 'ch1-spot-klyuchi'), (19, 'ch1-spot-tablichka'), (28, 'ch1-spot-rostok')],
-    2: [(13, 'ch2-spot-varezhka'), (16, 'ch2-spot-podushka'), (22, 'ch2-spot-botinki')],
-    3: [(10, 'ch3-spot-mozg'), (13, 'ch3-spot-lupa'), (17, 'ch3-spot-sklyanki')],
-    5: [(3, 'ch5-spot-truba')],
-    6: [(7, 'ch6-spot-venik'), (10, 'ch6-spot-shapka')],
-    7: [(7, 'ch7-spot-ulitka'), (14, 'ch7-spot-zerkalo')],
-    8: [(5, 'ch8-spot-venok'), (13, 'ch8-spot-schety'), (20, 'ch8-spot-zapiska')],
-    9: [(8, 'ch9-spot-chaynik'), (22, 'ch9-spot-kolokolchik')],
+    1: [(16, 'ch1-spot-klyuchi')],
+    2: [(13, 'ch2-spot-varezhka')],
+    3: [(13, 'ch3-spot-lupa')],
+    6: [(7, 'ch6-spot-venik')],
+    7: [(7, 'ch7-spot-ulitka')],
+    8: [(5, 'ch8-spot-venok')],
 }
+# виньетки, которые на телефоне не показываем: там рядом и так хватает гравюр
+SPOT_DESK_ONLY = {'ch8-spot-venok'}
 
 # широкие гравюры, которые встают на поле рядом со своим текстом (иначе рядом слишком много картинок)
 SIDE_IMG = {'ch8-penicillin'}

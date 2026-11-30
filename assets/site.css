@@ -163,6 +163,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 767px) {
   .row { display: block; }
   .side--empty { display: none; }
+  .side--desk { display: none; }
   .side + .txt { margin-top: 24px; }
   .sec > .wrap { padding-top: var(--sec); }
   .sec--intro > .wrap { padding-top: 40px; }
@@ -464,12 +465,14 @@ strong { font-weight: 700; }
 .al--rattle { animation-name: al-rattle; transform-origin: 50% 90%; }
 .al--flicker { animation-name: al-flicker; animation-duration: 1.7s; animation-timing-function: steps(1, end); transform-origin: 50% 100%; }
 .al--crawl { animation-name: al-crawl; animation-direction: alternate; animation-timing-function: linear; }
+.al--twitch { animation-name: al-twitch; animation-duration: var(--dur, 5s); }
 @keyframes al-drift { from { transform: translateX(0); } to { transform: translateX(var(--tx, 2%)); } }
 @keyframes al-sway { from { transform: rotate(calc(var(--amp, 4) * -1deg)); } to { transform: rotate(calc(var(--amp, 4) * 1deg)); } }
 @keyframes al-bob { from { transform: translateY(0); } to { transform: translateY(calc(var(--amp, 8) * -1%)); } }
 @keyframes al-breathe { 0%, 100% { transform: scale(1, 1); } 45% { transform: scale(1.018, 1.035); } }
 @keyframes al-rattle { 0%, 62%, 100% { transform: rotate(0) translate(0, 0); } 66% { transform: rotate(-3deg) translate(-1%, -2%); } 70% { transform: rotate(3deg) translate(1%, 0); } 74% { transform: rotate(-2deg) translate(-1%, -1%); } 78% { transform: rotate(1.5deg); } 82% { transform: rotate(0); } }
 @keyframes al-flicker { 0% { transform: scale(1, 1); filter: brightness(1); } 18% { transform: scale(1.02, 1.07); filter: brightness(1.08); } 34% { transform: scale(.995, 1.02); } 52% { transform: scale(1.03, 1.1); filter: brightness(1.12); } 70% { transform: scale(1, 1.03); filter: brightness(1); } 86% { transform: scale(1.02, 1.06); } }
+@keyframes al-twitch { 0%, 72%, 100% { transform: rotate(0); } 76% { transform: rotate(calc(var(--amp, 8) * 1deg)); } 80% { transform: rotate(calc(var(--amp, 8) * -.6deg)); } 84% { transform: rotate(calc(var(--amp, 8) * .45deg)); } 88% { transform: rotate(0); } }
 @keyframes al-crawl { from { transform: translateX(0); } to { transform: translateX(calc(var(--amp, 10) * 1%)); } }
 
 /* виньетки оживают, когда видны: короткое движение и долгая пауза */

@@ -4,7 +4,7 @@
 Запуск из корня репозитория: python3 _build/build.py
 """
 import datetime, html, json, os, re
-from plan import WORD, H1ACC, H2ACC, FACT, SPOTS, SIDE_IMG, MOVE_IMG, IMG_MODE, DOC_SIDE, FINAL_LEFT
+from plan import WORD, H1ACC, H2ACC, FACT, SPOTS, SPOT_DESK_ONLY, SIDE_IMG, MOVE_IMG, IMG_MODE, DOC_SIDE, FINAL_LEFT
 
 B = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(B)
@@ -85,6 +85,11 @@ def svg(name, cls=''):
 # ---------- картинки ----------
 AL = json.load(open(os.path.join(B, 'anim_layers.json'), encoding='utf-8')) if os.path.exists(os.path.join(B, 'anim_layers.json')) else {}
 
+import hashlib
+def _ver(path):  # метка версии в ссылке, чтобы браузер не держал старые стили после выкладки
+    return hashlib.sha1(open(os.path.join(ROOT, path), 'rb').read()).hexdigest()[:8]
+VER_CSS, VER_JS = _ver('assets/site.css'), _ver('assets/site.js')
+
 def anim_layers(P, name):
     out = []
     for L in AL.get(name, []):
@@ -153,7 +158,7 @@ def head(P, title, desc, cls):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<link rel="stylesheet" href="{P}assets/site.css">
+<link rel="stylesheet" href="{P}assets/site.css?v={VER_CSS}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="{cls}">
@@ -240,7 +245,7 @@ def tabbar(P):
 '''
 
 def tail(P):
-    return f'<script src="{P}assets/site.js" defer></script>\n</body>\n</html>\n'
+    return f'<script src="{P}assets/site.js?v={VER_JS}" defer></script>\n</body>\n</html>\n'
 
 def tile(P, n, wide=False, cls=''):
     c = CH[n]
@@ -282,7 +287,8 @@ class Body:
             self.sec_open = False
 
     def row(self, side, inner, cls=''):
-        side_html = f'<aside class="side">{side}</aside>' if side else '<div class="side side--empty"></div>'
+        desk = ' side--desk' if any(f'/{n}.webp' in side for n in SPOT_DESK_ONLY) else ''
+        side_html = f'<aside class="side{desk}">{side}</aside>' if side else '<div class="side side--empty"></div>'
         self.h.append(f'<div class="row {cls}">{side_html}<div class="txt">{inner}</div></div>')
 
     def full(self, name, cls='plate--full'):

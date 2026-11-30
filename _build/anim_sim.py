@@ -11,7 +11,7 @@ def frame(name, idx, phase):
     lay = Image.open(os.path.join(IMG, 'anim', L['file'])).convert('RGBA')
     x, y = round(L['x'] * W / 100), round(L['y'] * H / 100); w, h = lay.size
     t = L['t']; img = base.copy()
-    if t == 'sway':
+    if t in ('sway', 'twitch'):
         ang = L['amp'] * phase
         ox, oy = L['ox'] / 100 * w, L['oy'] / 100 * h
         pad = max(w, h)

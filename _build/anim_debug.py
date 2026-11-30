@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = sys.argv[1]; names = sys.argv[2:]
 W = 600; tiles = []
 COL = {'drift': (40, 120, 220), 'sway': (220, 40, 40), 'bob': (30, 160, 60), 'breathe': (200, 120, 0), 'rattle': (160, 0, 160),
-       'spin': (0, 150, 150), 'tick': (0, 150, 150), 'flicker': (255, 90, 0), 'crawl': (100, 100, 100)}
+       'spin': (0, 150, 150), 'tick': (0, 150, 150), 'flicker': (255, 90, 0), 'crawl': (100, 100, 100), 'twitch': (230, 0, 120)}
 for n in names:
     im = Image.open(os.path.join(ROOT, 'assets', 'img', n + '-800.webp')).convert('RGB')
     im = im.resize((W, round(im.height * W / im.width))); H = im.height

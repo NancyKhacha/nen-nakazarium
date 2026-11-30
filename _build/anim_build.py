@@ -10,32 +10,40 @@ from anim import A
 
 B = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(B)
 IMG = os.path.join(ROOT, 'assets', 'img'); OUT = os.path.join(IMG, 'anim'); os.makedirs(OUT, exist_ok=True)
-MOVING = {'sway', 'bob', 'rattle', 'crawl'}
+MOVING = {'sway', 'bob', 'rattle', 'crawl', 'twitch'}
 BASE_OF = {'ch2-mayatnik': 'ch2-mayatnik-base', 'ch5-bashnya': 'ch5-bashnya-base'}
 def silhouette(arr, x0, y0, x1, y1):
-    """Контур предмета внутри рамки (GrabCut), мягкий край 1–2 px. Возвращает маску 0..1 размера рамки."""
+    """Контур предмета внутри рамки для штриховой гравюры. Возвращает маску 0..1 размера рамки.
+    GrabCut тут не годится: внутри предмета та же бумага, что и вокруг, и он все считает фоном.
+    Поэтому: штрих темнее бумаги -> замыкаем разрывы контура -> заливаем снаружи от краев
+    расширенной области -> все, куда заливка не дошла, и есть предмет (контур с тем, что внутри)."""
     H, W = arr.shape[:2]
-    m = max(8, int(min(x1 - x0, y1 - y0) * 0.15))
+    m = max(10, int(min(x1 - x0, y1 - y0) * 0.25))
     X0, Y0, X1, Y1 = max(0, x0 - m), max(0, y0 - m), min(W, x1 + m), min(H, y1 + m)
-    sub = np.ascontiguousarray(arr[Y0:Y1, X0:X1, ::-1])
-    gm = np.zeros(sub.shape[:2], np.uint8)
-    rect = (x0 - X0 + 2, y0 - Y0 + 2, (x1 - x0) - 4, (y1 - y0) - 4)
-    bg, fg = np.zeros((1, 65), np.float64), np.zeros((1, 65), np.float64)
-    try:
-        cv2.grabCut(sub, gm, rect, bg, fg, 6, cv2.GC_INIT_WITH_RECT)
-        mask = np.where((gm == cv2.GC_FGD) | (gm == cv2.GC_PR_FGD), 255, 0).astype(np.uint8)
-    except cv2.error:
-        mask = np.zeros(sub.shape[:2], np.uint8); mask[rect[1]:rect[1] + rect[3], rect[0]:rect[0] + rect[2]] = 255
-    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-    n, lab, st, _ = cv2.connectedComponentsWithStats(mask)
-    if n > 1:  # оставить крупные куски (мелкий мусор GrabCut выбросить)
-        big = max(st[1:, cv2.CC_STAT_AREA])
-        keep = np.zeros_like(mask)
-        for k in range(1, n):
-            if st[k, cv2.CC_STAT_AREA] >= big * 0.12: keep[lab == k] = 255
-        mask = keep
-    mask = cv2.dilate(mask, np.ones((3, 3), np.uint8))
-    mask = cv2.GaussianBlur(mask.astype(np.float32) / 255, (0, 0), 1.2)
+    g = cv2.cvtColor(np.ascontiguousarray(arr[Y0:Y1, X0:X1]), cv2.COLOR_RGB2GRAY)
+    paper = np.percentile(g, 90)
+    ink = (g < paper - 38).astype(np.uint8)
+    k = max(3, int(min(x1 - x0, y1 - y0) * 0.04)) | 1
+    closed = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    free = (1 - closed).astype(np.uint8)
+    h, w = free.shape
+    ff = free.copy(); fm = np.zeros((h + 2, w + 2), np.uint8)
+    for yy in range(h):
+        for xx in (0, w - 1):
+            if ff[yy, xx] == 1: cv2.floodFill(ff, fm, (xx, yy), 2)
+    for xx in range(w):
+        for yy in (0, h - 1):
+            if ff[yy, xx] == 1: cv2.floodFill(ff, fm, (xx, yy), 2)
+    obj = (ff != 2).astype(np.uint8) * 255
+    # только то, что задевает середину рамки: соседний мусор и фоновая штриховка у краев не нужны
+    n, lab, st, _ = cv2.connectedComponentsWithStats(obj)
+    cx0, cy0 = x0 - X0 + (x1 - x0) // 4, y0 - Y0 + (y1 - y0) // 4
+    cx1, cy1 = x1 - X0 - (x1 - x0) // 4, y1 - Y0 - (y1 - y0) // 4
+    keep = np.zeros_like(obj)
+    for c in range(1, n):
+        if (lab[cy0:cy1, cx0:cx1] == c).any(): keep[lab == c] = 255
+    keep = cv2.dilate(keep, np.ones((3, 3), np.uint8))
+    mask = cv2.GaussianBlur(keep.astype(np.float32) / 255, (0, 0), 1.2)
     return mask[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0]
 
 meta = {}
@@ -84,7 +92,9 @@ for name, layers in A.items():
         elif 'amp' in L: d['amp'] = L['amp']
         out.append(d)
     if hole.any():
-        filled = cv2.inpaint(arr[:, :, ::-1].copy(), hole, 7, cv2.INPAINT_TELEA)[:, :, ::-1]
+        # заплатка из соседней штриховки пробовалась (30.11): она переносит под предмет соседние фигуры.
+        # Под маленькими поворотами видна лишь узкая полоска дыры, на бумаге inpaint ее не выдает.
+        filled = cv2.inpaint(arr[:, :, ::-1].copy(), hole, 5, cv2.INPAINT_TELEA)[:, :, ::-1]
         base = Image.fromarray(np.ascontiguousarray(filled))
     else:
         base = Image.fromarray(arr)
