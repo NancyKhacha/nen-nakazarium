@@ -202,6 +202,8 @@ strong { font-weight: 700; }
 .plate { margin: 0; }
 .plate--full { max-width: 1440px; margin: 0 auto; }
 .plate--head { margin-top: 0; }
+main > .plate--full:not(.plate--head) { margin-top: var(--fig); }  /* 30.11: широкая гравюра без отступа наезжала на текст над ней */
+main > .plate--sep { margin-top: var(--sec); }
 .sec > .wrap > .plate { margin-top: var(--fig); }
 .sec > .wrap > .plate + * { margin-top: var(--fig); }
 .plate--offset { margin-left: calc(min(var(--side), 100% - var(--col) - var(--gap)) + var(--gap)) !important; }
@@ -258,6 +260,10 @@ strong { font-weight: 700; }
 
 /* врезка «Балансити» в тексте */
 .bal-mark { color: var(--blue); width: 200px; }
+.bal-box__logo { display: block; width: 200px; height: auto; color: var(--blue); margin-bottom: 20px; }
+.callout a { color: inherit; }
+.callout a:hover { color: var(--bakan); }
+@media (max-width: 767px) { .bal-box__logo { width: 160px; margin-bottom: 16px; } }
 .bal-mark__logo { width: 100%; height: auto; display: block; }
 .callout { color: var(--blue); }
 @media (max-width: 1199px) { .bal-mark { width: 160px; } }
@@ -299,9 +305,12 @@ strong { font-weight: 700; }
 .quiz__opt:active { transform: scale(.99); }
 .quiz__k { color: var(--bakan); }
 .quiz__opt.is-right { border-color: var(--blue); background: #E9EEF6; }
-.quiz__opt.is-wrong { border-color: var(--bakan); opacity: .75; }
-.quiz [data-answers] { margin-top: 40px; }
-.quiz__ans { margin-top: 20px; color: var(--ink-2); }
+.quiz__opt.is-wrong { border-color: var(--bakan); }
+.quiz__body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.quiz__why { font-size: 16px; line-height: 24px; color: var(--ink-2); }
+.quiz__why[hidden] { display: none; }
+.quiz__v { color: var(--bakan); }
+.quiz__opt.is-right .quiz__v { color: var(--blue); }
 
 /* главная мысль на баканной полосе */
 .thesis { background: var(--bakan); color: var(--paper); margin-top: var(--sec); }
@@ -476,6 +485,10 @@ strong { font-weight: 700; }
 .fr { position: absolute; height: auto; max-width: none; pointer-events: none; opacity: 0; animation-duration: var(--dur, 6s); animation-delay: var(--dl, 0s); animation-iteration-count: infinite; animation-timing-function: steps(1, end); animation-play-state: paused; }
 .eng.is-on .fr { animation-play-state: running; }
 .fr--hold { animation-name: fr-hold; }
+.fr--seqa { animation-name: fr-seqa; } .fr--seqb { animation-name: fr-seqb; } .fr--alt { animation-name: fr-alt; }
+@keyframes fr-seqa { 0% { opacity: 0; } 34% { opacity: 1; } 67% { opacity: 0; } }
+@keyframes fr-seqb { 0% { opacity: 0; } 67% { opacity: 1; } }
+@keyframes fr-alt { 0% { opacity: 0; } 50% { opacity: 1; } }
 .fr--blink { animation-name: fr-blink; }
 .fr--ring { animation-name: fr-ring; }
 .fr--ringb { animation-name: fr-ringb; }
@@ -579,23 +592,30 @@ strong { font-weight: 700; }
 .learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 64px; max-width: 1184px; }
 .learn__h { font: 400 var(--m)/var(--m-lh) var(--old); margin: 0 0 12px; text-wrap: balance; }
 @media (max-width: 767px) { .sec > .wrap > .learn { margin-top: 36px; } .learn { grid-template-columns: 1fr; gap: 32px; } .learn__h { margin-bottom: 8px; } }
-/* срывы: гравюра и текст в двойной рамке, как оттиск */
+/* срывы: текст в двойной рамке, как оттиск, шириной в восемь колонок (864 из 1312) */
 .sec > .wrap > .slip { margin-top: var(--fig); }
-.sec > .wrap > .slip + * { margin-top: var(--fig); }
-.slip { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 64px; align-items: center; }
-.slip__frame { border: 1px solid var(--ink); box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--ink); padding: 56px 56px 52px; }
+.slip { max-width: 864px; border: 1px solid var(--ink); box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--ink); padding: 56px 64px 52px; }
 .slip__h { font: 400 var(--l)/var(--l-lh) var(--old); letter-spacing: -1.2px; text-wrap: balance; }
-.slip__p { margin-top: 24px; }
-@media (max-width: 1199px) { .slip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; } .slip__frame { padding: 36px 32px 32px; } }
+.slip__p { margin-top: 24px; max-width: 560px; }
+/* «За праздничным столом» — по правой колонке пунктов, как «Хвалить и критиковать» */
+.sec > .wrap > .uncle { margin-top: var(--fig); }
+.uncle { margin-left: calc(min(100%, 1184px) / 2 + 32px); max-width: 560px; }
+/* гравюра между пользой и «Кто сделал курс» */
+.plate--sep { margin-top: var(--sec); }
+@media (max-width: 1199px) { .slip { padding: 36px 40px 32px; } }
 @media (max-width: 767px) {
-  .slip { display: block; }
-  .slip__img { margin: 0 calc(-1 * var(--pad)); }
-  .slip__frame { margin-top: 32px; padding: 28px 24px 24px; }
+  .slip { padding: 28px 24px 24px; }
   .slip__h { letter-spacing: -.6px; }
+  .uncle { margin-left: 0; }
+  .sec > .wrap > .uncle { margin-top: 40px; }
 }
+/* Наталья — у абзаца о том, что она сделала для курса */
+.nat { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 32px; align-items: center; }
+.nat__img { width: 160px; height: 160px; }
+@media (max-width: 1199px) { .nat { grid-template-columns: 120px minmax(0, 1fr); gap: 24px; } .nat__img { width: 120px; height: 120px; } }
+@media (max-width: 767px) { .nat { display: block; } .nat__img { width: 120px; height: 120px; margin-bottom: 16px; } }
 /* с чего начать */
 .sec--start > .wrap { padding-bottom: var(--sec); }
-.owls { color: var(--ink-2); }
 /* плавающая строка: одна кнопка на всю страницу */
 .fbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;

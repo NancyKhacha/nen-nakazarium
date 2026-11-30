@@ -7,8 +7,11 @@ blink — коротко (моргнул), ring — дважды подряд (�
 dur — длина цикла в секундах, delay — сдвиг, чтобы детали на одной странице не срабатывали разом.
 Сов не трогаем: их ищут в розыгрыше."""
 
-def F(key, box, desc, kind='hold', dur=6, delay=0, file=None):
-    return dict(key=key, box=box, desc=desc, kind=kind, dur=dur, delay=delay, file=file)
+def F(key, box, desc, kind='hold', dur=6, delay=0, file=None, pad=0.35, keep=()):
+    return dict(key=key, box=box, desc=desc, kind=kind, dur=dur, delay=delay, file=file, pad=pad, keep=list(keep))
+# 30.11: Анастасия — «слишком много одинаковой анимации с ушами». В гл. 3, 4, 8, 9 уши заменены
+# (слезы ремня, взгляд Молчанки, глаза кота, пляшущая лягушка). Правки «_c» — крупным планом (Иллюстрации/Кадры/крупно.py).
+# kind: seqa/seqb — два кадра подряд (слезы текут), alt — кадр через раз (пляска).
 
 EAR = ("the big human ear standing on two thin bird legs: the ear TILTS clearly to one side, about 15-20 degrees, "
        "bending where it meets the legs, as if listening; the legs stay where they are")
@@ -35,7 +38,8 @@ FRAMES = {
     'ch2-seriya': [F('ear', [53.5, 69, 61.5, 85], EAR, dur=6)],
     'ch2-pravila': [F('clock', [30, 26, 43, 42], "the clock with a face that the mother holds: its EYES LOOK UP AND TO THE SIDE (the pupils move), its mouth opens a little wider", dur=5)],
     # глава 3
-    'ch3-sud': [F('ear', [82, 8.5, 89, 23], EAR, dur=6)],
+    'ch3-sud': [F('tears1', [42.5, 47, 51.5, 63], "tears roll lower", kind='seqa', dur=2.4, file='ch3-sud_tears1_c.png'),
+                F('tears2', [42.5, 47, 51.5, 66], "tears drip onto the belt", kind='seqb', dur=2.4, file='ch3-sud_tears2_c.png')],
     'ch3-chelobitnaya': [F('cat', [0, 65, 18, 86], "the fat cat lying at the bottom left: it OPENS ITS EYES WIDE and raises its eyebrows, surprised", dur=6)],
     'ch3-vesy': [F('cat', [7, 1, 21, 15], "the cat lying on top of the scale beam: its TAIL hangs down and SWINGS to the other side, its head turns toward the viewer", dur=6)],
     'ch3-svidetel': [F('buckle', [79, 64.5, 86.5, 74.5], "the belt buckle with a face lying on the table: the face ROLLS ITS EYES upward and frowns", dur=5)],
@@ -46,11 +50,13 @@ FRAMES = {
     'ch4-buka': [F('eyes', [64, 10, 75, 19.5], "the Buka monster's two big round googly eyes: the PUPILS LOOK DOWN AND TO THE LEFT at the mother", dur=5, file='ch4-buka_eyes_v2.png')],
     'ch4-molchanka': [F('eyes', [42, 22, 60, 35], "the big white silent creature: its half-closed sleepy eyes SLOWLY LOOK TO THE SIDE (the pupils move), eyelids a little lower", dur=7)],
     'ch4-uslovnaya': [F('peacock', [25, 22, 39, 36], "the peacock's head: it CLOSES ONE EYE (a wink)", kind='blink', dur=5)],
-    'ch4-priruchit': [F('ear', [79, 27, 86, 47], EAR, dur=6)],
+    'ch4-priruchit': [F('eyes', [57, 23, 72, 38], "Molchanka's eyes soften, kind", dur=6, file='ch4-priruchit_eyes_c.png')],
     # глава 5 (в башне еще идут часы)
-    'ch5-bashnya': [F('cat', [73, 24, 88, 38], "the cat lying on the roof at the right: it YAWNS and stretches one front paw forward", dur=7)],
+    'ch5-bashnya': [F('cat', [73, 24, 88, 38], "the cat lying on the roof at the right: it YAWNS and stretches one front paw forward", dur=7),
+                    # 30.11: вместо стрелок сова вылетает из дверцы; часовая стрелка остается поверх крыла
+                    F('fly', [44, 24, 58, 42], "the owl flies out of its door", dur=5, delay=-2, file='ch5-bashnya_fly_c.png', keep=[(48.75, 31.3, 46.45, 37.0, 14)])],
     'ch5-koleso': [F('face', [35, 31, 52, 57], "the woman's face in the center of the wheel: she ROLLS HER EYES UP even more and puffs her cheeks, exasperated", dur=6)],
-    'ch5-zhitie': [F('imp', [65, 29, 87, 57], "the little winged imp on the man's shoulder whispering into his ear: it SPREADS ITS BAT WINGS WIDER and leans closer to the ear", dur=5)],
+    'ch5-zhitie': [F('imp', [65, 29, 87, 57], "the imp spreads its wings", dur=5, file='ch5-zhitie_imp_c.png')],
     'ch5-stena': [F('cat', [0, 0, 25, 17], "the cat lying on top of the wall: it LIFTS ITS HEAD and looks down at the boy, its tail curls", dur=6)],
     'ch5-final': [F('imp', [79, 42, 95, 64], "the furry imp with big ears standing in the doorway, seen from the back: it TURNS ITS HEAD and looks over its shoulder at the viewer", dur=6)],
     # глава 6
@@ -66,12 +72,12 @@ FRAMES = {
     'ch7-okno': [F('grandpa', [32, 31, 48, 47], "the old man with a white beard leaning out of the window: he WINKS (one eye closed) and smiles a little wider", kind='blink', dur=5)],
     # глава 8
     'ch8-onfim': [F('cat', [50, 58, 68, 81], "the fluffy cat sitting at the bottom: it YAWNS widely, mouth open, eyes closed", dur=7)],
-    'ch8-gromko': [F('ear', [70, 74.5, 77, 90], EAR, dur=6)],
+    'ch8-gromko': [F('cat', [32, 65, 46, 84], "the scared cat looks sideways at the trumpeters", dur=5, file='ch8-gromko_cat_c.png', pad=0.1)],
     'ch8-penicillin': [F('fluff', [71, 52, 85, 73], "the round fluffy creature with a cat face: it SQUINTS ITS EYES and smiles wider, pleased", dur=6)],
     'ch8-poklon': [F('cat', [75, 53, 100, 64], "the cat lying on the bench with its tongue out: it PULLS ITS TONGUE IN and opens its eyes, looking at the boy", dur=6)],
     # глава 9
-    'ch9-sboy': [F('ear', [39, 75.5, 47, 93], EAR, dur=6)],
-    'ch9-bak': [F('cat', [7, 59, 20, 81], "the striped cat holding a bowl at the bottom left: it LICKS ITS LIPS, tongue out, looking at the bowl", dur=6)],
+    'ch9-sboy': [F('frog', [76, 74, 92, 100], "the frog dances a jig", kind='alt', dur=1.2, file='ch9-sboy_frog_c.png')],
+    'ch9-bak': [F('cat', [6, 58, 21, 82], "the striped cat blinks", kind='blink', dur=4.6, file='ch9-bak_cat_c.png')],
     'ch9-izvinenie': [F('cat', [60, 79.5, 78, 94], "the spotted cat sleeping curled up on the floor: it OPENS ONE EYE and looks at the mother and child", dur=7)],
     'ch9-indulgencia': [F('cat', [23, 73, 48, 97], "the cat at the bottom reaching up with a paw toward the dangling cord: its paw reaches HIGHER, almost touching the cord", dur=5)],
 }

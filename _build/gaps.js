@@ -10,11 +10,11 @@ window.gaps = async function (widths = [1440, 390], NEAR = { 1440: 360, 390: 280
     await new Promise(r => { f.onload = r; f.src = path + '?g=' + Date.now(); });
     await new Promise(r => setTimeout(r, 400));
     const els = [];
-    f.contentDocument.querySelectorAll('.eng, .spot, .who__img').forEach(e => {
+    f.contentDocument.querySelectorAll('.eng, .spot, .who__img, .nat__img').forEach(e => {
       if (e.closest('.tile, .tiles, footer')) return;
       const r = e.getBoundingClientRect();
       if (r.height < 20) return;
-      let name = e.classList.contains('who__img') ? 'Наталья'
+      let name = (e.classList.contains('who__img') || e.classList.contains('nat__img')) ? 'Наталья'
         : (e.querySelector('img') || {}).getAttribute?.call(e.querySelector('img'), 'src') || '';
       name = name.split('/').pop().replace(/(-a)?(-800)?\.webp$/, '');
       if (e.classList.contains('spot')) name = 'виньетка ' + name;

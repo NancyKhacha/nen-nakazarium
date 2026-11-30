@@ -18,34 +18,16 @@ import json, os, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw
 from frames_spec import FRAMES
+from tone import align, recolor
 
 B = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(B)
 IMG = os.path.join(ROOT, 'assets', 'img'); OUT = os.path.join(IMG, 'fr'); os.makedirs(OUT, exist_ok=True)
 EDITS = os.path.join(os.path.dirname(ROOT), 'Иллюстрации', 'Кадры', 'правки')
+BASES = os.path.join(os.path.dirname(ROOT), 'Иллюстрации', 'Кадры', 'основы')
 
 
 def load(p):
     return np.asarray(Image.open(p).convert('RGB')).astype(np.float32)
-
-
-def align(A, E, box):
-    """Сдвиг правки к оригиналу по кольцу вокруг рамки + подгонка тона."""
-    H, W = A.shape[:2]
-    x0, y0, x1, y1 = box
-    m = int(max(x1 - x0, y1 - y0) * 1.2) + 40
-    X0, Y0, X1, Y1 = max(0, x0 - m), max(0, y0 - m), min(W, x1 + m), min(H, y1 + m)
-    ga = cv2.cvtColor(A[Y0:Y1, X0:X1].astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
-    ge = cv2.cvtColor(E[Y0:Y1, X0:X1].astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
-    win = cv2.createHanningWindow(ga.shape[::-1], cv2.CV_32F)
-    (dx, dy), _ = cv2.phaseCorrelate(ga, ge, win)
-    M = np.float32([[1, 0, -dx], [0, 1, -dy]])
-    Es = cv2.warpAffine(E, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    ring = np.zeros((H, W), bool); ring[Y0:Y1, X0:X1] = True; ring[y0:y1, x0:x1] = False
-    for c in range(3):  # тон: линейная подгонка по кольцу
-        a, e = A[..., c][ring], Es[..., c][ring]
-        k = np.std(a) / max(np.std(e), 1e-3); b = np.mean(a) - k * np.mean(e)
-        Es[..., c] = Es[..., c] * k + b
-    return np.clip(Es, 0, 255), (dx, dy)
 
 
 def frame(name, spec):
@@ -58,17 +40,31 @@ def frame(name, spec):
     bx = spec['box']
     box = [int(bx[0] * W / 100), int(bx[1] * H / 100), int(round(bx[2] * W / 100)), int(round(bx[3] * H / 100))]
     E, shift = align(A, E, box)
+    # с чем сравнивать: правку целиком (v1) Codex делал от прежней гравюры из «основы»; если гравюру с тех пор
+    # поправили (лица, совы), разница с новой гравюрой дала бы лишнее. Правки крупно (_c) собраны от текущей.
+    fn = os.path.basename(path); ref_p = os.path.join(BASES, name + '.png')
+    R = A if fn.endswith('_c.png') or not os.path.exists(ref_p) else load(ref_p)
+    if R.shape != A.shape: R = A
+    E = recolor(A, E)  # цвет детали — из палитры самой гравюры (30.11: «цвет более коричневый»)
     pad = spec.get('pad', 0.35)
     pw, ph = int((box[2] - box[0]) * pad), int((box[3] - box[1]) * pad)
     X0, Y0, X1, Y1 = max(0, box[0] - pw), max(0, box[1] - ph), min(W, box[2] + pw), min(H, box[3] + ph)
-    ga = cv2.GaussianBlur(cv2.cvtColor(A.astype(np.uint8), cv2.COLOR_RGB2GRAY), (0, 0), 1.6).astype(np.float32)
+    ga = cv2.GaussianBlur(cv2.cvtColor(R.astype(np.uint8), cv2.COLOR_RGB2GRAY), (0, 0), 1.6).astype(np.float32)
     ge = cv2.GaussianBlur(cv2.cvtColor(E.astype(np.uint8), cv2.COLOR_RGB2GRAY), (0, 0), 1.6).astype(np.float32)
     d = (np.abs(ga - ge) > spec.get('thr', 26)).astype(np.uint8)
     mask = np.zeros((H, W), np.uint8); mask[Y0:Y1, X0:X1] = d[Y0:Y1, X0:X1]
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    for (ax, ay, bx, by, th) in spec.get('keep', []):  # что оставить как в гравюре (например, стрелку часов поверх совы)
+        cv2.line(mask, (int(ax * W / 100), int(ay * H / 100)), (int(bx * W / 100), int(by * H / 100)), 0, int(th))
     mask = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
     mask = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 4)
     mask = np.clip(mask * 1.6, 0, 1)
+    if spec.get('keep'):
+        keep = np.zeros((H, W), np.uint8)
+        for (ax, ay, bx, by, th) in spec['keep']:
+            cv2.line(keep, (int(ax * W / 100), int(ay * H / 100)), (int(bx * W / 100), int(by * H / 100)), 1, int(th))
+        keep = cv2.GaussianBlur(keep.astype(np.float32), (0, 0), 1.5)
+        mask = mask * (1 - np.clip(keep * 1.5, 0, 1))
     ys, xs = np.nonzero(mask > 0.01)
     if not len(xs): return None, shift
     cx0, cy0, cx1, cy1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1

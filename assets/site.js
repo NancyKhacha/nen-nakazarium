@@ -91,16 +91,16 @@
 
   /* задачник */
   $$('[data-quiz]').forEach(function (q) {
+    /* по клику вариант сразу объясняет себя: почему так можно или почему мимо */
     q.addEventListener('click', function (e) {
       var o = e.target.closest('.quiz__opt'); if (!o) return;
       var task = o.closest('.quiz__task'), right = task.dataset.right;
-      $$('.quiz__opt', task).forEach(function (x) { x.classList.remove('is-right', 'is-wrong'); });
-      o.classList.add(o.dataset.k === right ? 'is-right' : 'is-wrong');
-      if (o.dataset.k !== right) { var r = $('.quiz__opt[data-k="' + right + '"]', task); if (r) r.classList.add('is-right'); }
-    });
-    var btn = $('[data-answers]', q), ans = $('[data-ans]', q);
-    if (btn && ans) btn.addEventListener('click', function () {
-      ans.hidden = !ans.hidden; btn.textContent = ans.hidden ? 'Показать ответы' : 'Скрыть ответы';
+      $$('.quiz__opt', task).forEach(function (x) {
+        x.classList.remove('is-right', 'is-wrong'); x.setAttribute('aria-expanded', 'false');
+        var w = $('.quiz__why', x); if (w) w.hidden = true;
+      });
+      o.classList.add(o.dataset.k === right ? 'is-right' : 'is-wrong'); o.setAttribute('aria-expanded', 'true');
+      var why = $('.quiz__why', o); if (why) why.hidden = false;
     });
   });
 
