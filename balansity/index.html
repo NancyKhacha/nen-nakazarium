@@ -10,55 +10,56 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-/* Макет страницы balansity.ru/discipline в стиле курса «Наказариум» (30.11).
-   Палитра, шрифты и приемы — как на сайте курса: бумага, тушь, бакан, синий «Балансити», двойная рамка. */
+/* Макет страницы balansity.ru/discipline в стиле курса «Наказариум», версия 2 (30.11).
+   Каждый блок — своя строка и своя сетка; тексты — голосом НЭН. Кегли кратны 4. */
 :root {
-  --paper: #F8EDD7; --paper-2: #FFF8EA; --ink: #2B221C; --ink-2: #5D4E42; --bakan: #7D353D; --blue: #354E7D; --blue-d: #2B4069;
-  --on-blue-2: #C7D3E6; --line: rgba(43, 34, 28, .14);
+  --paper: #F8EDD7; --ink: #2B221C; --ink-2: #5D4E42; --bakan: #7D353D; --blue: #354E7D;
+  --on-blue-2: #C7D3E6; --on-dark-2: #C9B898; --line: rgba(43, 34, 28, .14);
   --serif: 'PT Serif', Georgia, 'Times New Roman', serif; --old: 'Old Standard TT', 'PT Serif', Georgia, serif;
-  --pad: 64px; --bar: 80px;
+  --pad: 64px; --bar: 80px; --sec: 80px;
   color-scheme: light;
 }
-@media (max-width: 1199px) { :root { --pad: 36px; } }
-@media (max-width: 767px) { :root { --pad: 16px; --bar: 64px; } }
+@media (max-width: 1199px) { :root { --pad: 36px; --sec: 80px; } }
+@media (max-width: 767px) { :root { --pad: 16px; --bar: 64px; --sec: 72px; } }
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 20px/32px var(--serif); padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom, 0px)); }
 img { max-width: 100%; height: auto; display: block; }
-p, h1, h2, h3 { margin: 0; }
+p, h1, h2, h3, figure, blockquote { margin: 0; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--bakan); outline-offset: 3px; border-radius: 4px; }
 .acc { color: var(--bakan); }
 .wrap { max-width: 1440px; margin: 0 auto; padding-left: max(var(--pad), env(safe-area-inset-left, 0px)); padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
+.sec > .wrap { padding-top: var(--sec); }
+/* поисковый подзаголовок мелко, игровая фраза крупно */
+.h2-seo { font: 400 16px/24px var(--serif); color: var(--bakan); }
+.h2 { font: 400 56px/60px var(--old); letter-spacing: -1.2px; margin-top: 12px; max-width: 980px; text-wrap: balance; }
+.muted { color: var(--ink-2); }
+.frame { border: 1px solid var(--ink); box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--ink); }
 
 /* шапка */
 .top { border-bottom: 1px solid var(--line); }
 .top .wrap { height: 72px; display: flex; align-items: center; justify-content: space-between; }
 .bl-logo { height: 32px; width: auto; color: var(--blue); display: block; }
 .top__in { font-size: 16px; line-height: 24px; text-decoration: none; }
-.top__in:hover { color: var(--bakan); }
 
-/* первый экран: польза слева, запись справа */
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 528px; gap: 64px; padding-top: 40px; padding-bottom: 40px; align-items: start; }
+/* 1. первый экран */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 528px; gap: 64px; padding-top: 48px; align-items: start; }
 .kicker { font-size: 16px; line-height: 24px; color: var(--bakan); }
 .h1 { font: 400 64px/68px var(--old); letter-spacing: -1.2px; margin-top: 16px; text-wrap: balance; }
-.lead { font-size: 24px; line-height: 36px; margin-top: 24px; max-width: 640px; }
-.perks { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; }
+.lead { font-size: 24px; line-height: 36px; margin-top: 24px; max-width: 680px; }
+.hero__row { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 32px; align-items: end; margin-top: 36px; }
+.perks { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
 .perks li { position: relative; padding-left: 32px; }
 .perks li::before { content: '—'; position: absolute; left: 0; color: var(--bakan); }
-.hero__row { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 32px; align-items: end; margin-top: 32px; }
-.hero__row .perks { margin-top: 0; }
-.hero__img { margin: 0; }
-
-/* запись — синий блок, как на сайте курса */
 .book { background: var(--blue); color: var(--paper); padding: 36px 40px 32px; }
 .who { display: flex; gap: 16px; align-items: center; padding-bottom: 24px; border-bottom: 1px solid rgba(199, 211, 230, .3); }
 .who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px var(--blue), 0 0 0 4px var(--on-blue-2); }
-.who__lbl { font-size: 12px; line-height: 16px; color: var(--on-blue-2); letter-spacing: .02em; }
+.who__lbl { font-size: 12px; line-height: 16px; color: var(--on-blue-2); }
 .who__name { font: 400 28px/32px var(--old); }
 .who__meta { font-size: 16px; line-height: 24px; color: var(--on-blue-2); }
 .price { margin-top: 24px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.price b { font: 400 56px/1 var(--old); font-weight: 400; }
+.price b { font: 400 56px/1 var(--old); }
 .price s { color: var(--on-blue-2); font-size: 16px; }
 .price span { font-size: 16px; line-height: 24px; color: var(--on-blue-2); flex-basis: 100%; }
 .lbl { font-size: 16px; line-height: 24px; color: var(--on-blue-2); margin: 20px 0 10px; }
@@ -75,33 +76,79 @@ a { color: inherit; }
 .go:active { transform: scale(.99); }
 .note { font-size: 16px; line-height: 24px; color: var(--on-blue-2); margin-top: 16px; }
 
-/* второй экран */
-.sec .wrap { padding-top: 40px; }
-.h2-seo { font: 400 16px/24px var(--serif); color: var(--bakan); }
-.h2 { font: 400 48px/52px var(--old); letter-spacing: -1px; margin-top: 8px; max-width: 960px; text-wrap: balance; }
-.sits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
-.sit__img { aspect-ratio: 16 / 10; overflow: hidden; }
-.sit__img img { width: 100%; height: 100%; object-fit: cover; }
-.sit__h { font: 400 28px/36px var(--old); margin-top: 16px; }
-.sit p { margin-top: 8px; color: var(--ink-2); }
+/* 2. сцены — две колонки лесенкой: правая опущена */
+/* сцены: первый ряд — квадрат и широкая гравюра (2fr и 3fr дают равную высоту), второй — две карточки «картинка сбоку»; ничего не обрезано */
+.scenes { display: grid; gap: 56px 32px; }
+.scenes--a { grid-template-columns: 2fr 3fr; margin-top: 48px; }
+.scenes--b { grid-template-columns: 1fr 1fr; margin-top: 56px; }
+.scenes--b .scene { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px; align-items: center; }
+.scene img { width: 100%; }
+.scene__h { font: 400 32px/40px var(--old); margin-top: 20px; }
+.scenes--b .scene__h { margin-top: 0; }
+.scene p { margin-top: 8px; max-width: 560px; }
 
-.how { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-top: 40px; padding-bottom: 48px; align-items: start; }
-.steps { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 16px; counter-reset: st; }
-.steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
-.steps li::before { counter-increment: st; content: counter(st); font: 400 40px/36px var(--old); color: var(--bakan); }
-.steps b { display: block; font: 400 24px/32px var(--old); }
-.steps span { display: block; font-size: 16px; line-height: 24px; color: var(--ink-2); }
-/* колесо баланса, нарисованное как гравюра: штриховка вместо заливки */
-.wheel { border: 1px solid var(--ink); box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--ink); padding: 20px 20px 20px; }
-.wheel__t { font: 400 24px/32px var(--old); text-align: center; }
-.wheel svg { width: 100%; height: auto; display: block; margin: 0 auto; }
-.wheel p { font-size: 16px; line-height: 24px; color: var(--ink-2); text-align: center; margin-top: 4px; }
-.trust > * + * { margin-top: 20px; }
-.nat { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: center; }
-.nat img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--ink); }
-.nat p, .trust__p { font-size: 16px; line-height: 24px; }
-.trust__q { font: italic 400 20px/28px var(--old); }
-.trust__q small { display: block; font: 400 12px/16px var(--serif); color: var(--ink-2); margin-top: 8px; font-style: normal; }
+/* 3. возраст: слева игровая фраза, справа лента */
+.ages { display: grid; grid-template-columns: 416px minmax(0, 1fr); gap: 32px; }
+.age { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 32px; padding: 24px 0; border-top: 1px solid var(--line); }
+.age:first-child { border-top: 0; padding-top: 0; }
+.age__y { font: 400 40px/44px var(--old); color: var(--bakan); }
+.age__q { font: 400 28px/36px var(--old); }
+.age p { margin-top: 8px; }
+
+/* 4. как проходит встреча: текст и колесо */
+.how { display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: 96px; align-items: center; }
+.how__txt > * + * { margin-top: 20px; }
+.wheel { padding: 32px 32px 28px; }
+.wheel__t { font: 400 28px/36px var(--old); text-align: center; }
+.wheel svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+.wheel p { font-size: 16px; line-height: 24px; text-align: center; margin-top: 8px; }
+
+/* 5. отзывы: одна цитата заголовком, две ниже со сдвигом */
+.quotes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; margin-top: 48px; }
+.quote { grid-column: 2 / span 5; }
+.quote + .quote { grid-column: 8 / span 5; margin-top: 72px; }
+.quote p { font: italic 400 28px/40px var(--old); }
+.quote cite { display: block; font: normal 400 16px/24px var(--serif); color: var(--ink-2); margin-top: 16px; }
+.big-quote { font: italic 400 72px/76px var(--old); letter-spacing: -1.4px; margin-top: 12px; max-width: 1100px; }
+.big-quote + .muted { margin-top: 20px; font-size: 16px; line-height: 24px; }
+
+/* 6. команда */
+.team { display: grid; grid-template-columns: 416px minmax(0, 1fr); gap: 64px; margin-top: 48px; align-items: start; }
+.nat img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--ink); }
+.nat__name { font: 400 32px/40px var(--old); margin-top: 28px; }
+.nat__role { font-size: 16px; line-height: 24px; color: var(--bakan); margin-top: 4px; }
+.nat p.txt { margin-top: 16px; }
+.ppl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.ppl img { width: 112px; height: 112px; object-fit: cover; border-radius: 50%; filter: grayscale(.3) sepia(.25); }
+.ppl b { display: block; font: 400 24px/32px var(--old); margin-top: 12px; }
+.ppl span { display: block; font-size: 16px; line-height: 24px; color: var(--ink-2); }
+.ppl__all { grid-column: 1 / -1; font-size: 16px; line-height: 24px; }
+
+/* 7. гарантии в двойной рамке */
+.guar { margin-top: 48px; padding: 48px 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; }
+.guar b { display: block; font: 400 28px/36px var(--old); }
+.guar p { margin-top: 8px; font-size: 16px; line-height: 24px; }
+
+/* 8. программа */
+.prog { display: grid; grid-template-columns: minmax(0, 1fr) 416px; gap: 64px; margin-top: 40px; align-items: end; }
+.prog__price b { font: 400 56px/1 var(--old); display: block; }
+.prog__price a { display: inline-block; margin-top: 20px; font-size: 20px; line-height: 32px; }
+
+/* 9. вопросы */
+.faq { display: grid; grid-template-columns: 416px minmax(0, 1fr); gap: 32px; padding-bottom: var(--sec); }
+.faq details { border-top: 1px solid var(--line); padding: 24px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { font: 400 28px/36px var(--old); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; color: var(--bakan); flex: none; }
+.faq details[open] summary::after { content: '−'; }
+.faq details p { margin-top: 12px; max-width: 736px; }
+
+/* подвал */
+.foot { background: var(--ink); color: var(--paper); }
+.foot .wrap { padding-top: 56px; padding-bottom: 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
+.foot .bl-logo { color: var(--paper); height: 32px; }
+.foot p { font-size: 16px; line-height: 24px; color: var(--on-dark-2); margin-top: 16px; max-width: 640px; }
 
 /* плавающая строка */
 .fbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--ink); color: var(--paper); padding-bottom: env(safe-area-inset-bottom, 0px); transition: transform .4s cubic-bezier(.16, 1, .3, 1); }
@@ -109,46 +156,68 @@ a { color: inherit; }
 .fbar .wrap { height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .fbar__t { display: flex; align-items: baseline; gap: 16px; min-width: 0; }
 .fbar__name { font: 400 24px/32px var(--old); }
-.fbar__p { font-size: 16px; line-height: 24px; color: #C9B898; }
+.fbar__p { font-size: 16px; line-height: 24px; color: var(--on-dark-2); }
 .fbar__btn { flex: none; padding: 12px 24px; border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 16px; line-height: 24px; }
 .fbar__btn:hover { background: #fff; }
 .fbar__mob { display: none; }
-@media (max-width: 767px) { .fbar__desk { display: none; } .fbar__mob { display: inline; } }
 
 @media (max-width: 1199px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr) 440px; gap: 36px; }
   .h1 { font-size: 48px; line-height: 52px; }
   .lead { font-size: 20px; line-height: 32px; }
-  .how { grid-template-columns: 1fr 1fr; }
-  .trust { grid-column: 1 / -1; }
-  .h2 { font-size: 40px; line-height: 44px; }
+  .hero__row { grid-template-columns: minmax(0, 1fr); }
+  .hero__img { display: none; }
+  .h2 { font-size: 44px; line-height: 48px; }
+  .big-quote { font-size: 52px; line-height: 56px; }
+  .ages, .team, .faq { grid-template-columns: minmax(0, 1fr); }
+  .how { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; }
+  .ppl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
+  .quote { grid-column: 1 / span 6; } .quote + .quote { grid-column: 7 / span 6; }
+  .guar { padding: 40px; gap: 32px 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ppl img { width: 96px; height: 96px; }
 }
 @media (max-width: 767px) {
   body { font-size: 16px; line-height: 24px; }
   .top .wrap { height: 56px; }
   .bl-logo { height: 24px; }
-  .hero .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; padding-bottom: 40px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; }
   .h1 { font-size: 32px; line-height: 36px; letter-spacing: -.6px; margin-top: 8px; }
   .lead { font-size: 20px; line-height: 28px; margin-top: 12px; }
-  .perks { margin-top: 20px; gap: 8px; }
-  .hero__row { grid-template-columns: minmax(0, 1fr); }
-  .hero__img { display: none; }
+  .hero__row { margin-top: 20px; }
+  .perks { gap: 8px; }
   .book { margin: 0 calc(-1 * var(--pad)); padding: 28px 16px 24px; }
   .who__name { font-size: 24px; line-height: 28px; }
   .price b { font-size: 44px; }
-  .cells { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .go { font-size: 16px; line-height: 24px; }
-  .sec .wrap { padding-top: 48px; }
-  .h2 { font-size: 28px; line-height: 32px; }
-  /* три ситуации на телефоне — лентой, чтобы польза уложилась в два экрана */
-  .sits { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin: 24px calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 8px; scrollbar-width: none; }
-  .sits::-webkit-scrollbar { display: none; }
-  .sit { scroll-snap-align: start; }
-  .sit__h { font-size: 22px; line-height: 28px; margin-top: 12px; }
-  .sit p { font-size: 16px; line-height: 24px; }
-  .how { grid-template-columns: 1fr; gap: 36px; margin-top: 40px; padding-bottom: 48px; }
-  .steps b { font-size: 20px; line-height: 28px; }
-  .fbar__p { display: none; }
+  .h2 { font-size: 28px; line-height: 32px; letter-spacing: -.4px; margin-top: 8px; }
+  .scenes--a { grid-template-columns: 1fr; gap: 32px; margin-top: 24px; }
+  .scenes--b { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
+  .scenes--b .scene { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; }
+  .scene__h { font-size: 24px; line-height: 28px; margin-top: 12px; }
+  .scenes--b .scene__h { font-size: 20px; line-height: 24px; }
+  .age { grid-template-columns: 1fr; gap: 4px; padding: 20px 0; }
+  .age__y { font-size: 28px; line-height: 32px; }
+  .age__q { font-size: 22px; line-height: 28px; }
+  .how { grid-template-columns: 1fr; gap: 32px; }
+  .wheel { padding: 24px 16px 20px; }
+  .big-quote { font-size: 32px; line-height: 36px; letter-spacing: -.4px; }
+  .quotes { display: block; margin-top: 28px; }
+  .quote + .quote { margin-top: 32px; }
+  .quote p { font-size: 20px; line-height: 28px; }
+  .team { gap: 36px; margin-top: 28px; }
+  .nat img { width: 120px; height: 120px; }
+  .nat__name { font-size: 24px; line-height: 32px; margin-top: 16px; }
+  .ppl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .ppl img { width: 88px; height: 88px; }
+  .ppl b { font-size: 20px; line-height: 28px; margin-top: 8px; }
+  .guar { grid-template-columns: 1fr; padding: 28px 20px; gap: 20px; margin-top: 28px; }
+  .guar b { font-size: 22px; line-height: 28px; }
+  .prog { grid-template-columns: 1fr; gap: 20px; }
+  .prog__price b { font-size: 44px; }
+  .faq summary { font-size: 20px; line-height: 28px; }
+  .foot .wrap { grid-template-columns: 1fr; }
+  .fbar__p, .fbar__desk { display: none; }
+  .fbar__mob { display: inline; }
   .fbar__name { font-size: 18px; line-height: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
@@ -174,24 +243,26 @@ a { color: inherit; }
 </div></header>
 
 <main>
+<!-- 1 -->
 <section class="hero"><div class="wrap">
   <div>
-    <p class="kicker">Первая встреча с детским психологом, онлайн</p>
+    <p class="kicker">Консультация детского психолога онлайн</p>
     <h1 class="h1">Ребенок не слушается — как договориться <span class="acc">без крика</span></h1>
-    <p class="lead">За одну встречу психолог поможет понять причину и подскажет, что делать уже сегодня вечером.</p>
-    <div class="hero__row"><ul class="perks">
-      <li>Без диагнозов, оценок и чувства вины</li>
-      <li>PDF-отчет «Колесо баланса» в подарок</li>
-      <li>Бесплатная замена специалиста, если не сложилось</li>
-    </ul>
-    <figure class="hero__img"><img src="../assets/img/ch9-izvinenie-800.webp" width="800" height="533" alt="Мама обнимает ребенка после ссоры"></figure></div>
+    <p class="lead">На пятой просьбе надеть колготки вы еще держитесь, на шестой переходите на крик. За одну встречу психолог поможет разобраться, почему так выходит, и подскажет, что попробовать уже сегодня вечером.</p>
+    <div class="hero__row">
+      <ul class="perks">
+        <li>Диагнозов ребенку никто ставить не будет, оценок вам как родителю — тоже.</li>
+        <li>Если с психологом не сложится, подберем другого бесплатно.</li>
+      </ul>
+      <figure class="hero__img"><img src="../assets/img/ch9-izvinenie-800.webp" width="800" height="533" alt="Мама обнимает ребенка после ссоры"></figure>
+    </div>
   </div>
   <aside class="book" id="zapis" aria-label="Запись на первую встречу">
     <div class="who">
       <img src="https://balansity.ru/storage/v1/object/public/avatars/bb171394-611c-48f0-aeea-d23e52bc81db/1794328157366.webp" width="64" height="64" alt="Мария, психолог">
-      <div><p class="who__lbl">Вас встретит</p><p class="who__name">Мария</p><p class="who__meta">психолог, опыт 4 года, оценка клиентов 4,99</p></div>
+      <div><p class="who__lbl">Вас встретит</p><p class="who__name">Мария</p><p class="who__meta">психолог, опыт четыре года. Средняя оценка от клиентов платформы 4,99</p></div>
     </div>
-    <p class="price"><b>1&nbsp;800&nbsp;₽</b> <s>5&nbsp;000&nbsp;₽</s><span>первая консультация: разбор ситуации, план и PDF-отчет</span></p>
+    <p class="price"><b>1&nbsp;800&nbsp;₽</b> <s>5&nbsp;000&nbsp;₽</s><span>первая встреча, после нее пришлем PDF-отчет «Колесо баланса»</span></p>
     <p class="lbl">Дата</p>
     <div class="cells" data-g="d">
       <button class="cell is-on" type="button" data-v="1 декабря"><b>1 дек</b><small>вт</small></button>
@@ -209,34 +280,52 @@ a { color: inherit; }
       <button class="cell" type="button" data-v="15:00">15:00</button>
     </div>
     <button class="go" type="button">Записаться на <span data-sel>1 декабря, 12:00</span></button>
-    <p class="note">Бесплатная отмена за 24 часа.</p>
+    <p class="note">Передумали — отмените за сутки, деньги вернем.</p>
   </aside>
 </div></section>
 
+<!-- 2 -->
 <section class="sec"><div class="wrap">
-  <h2 class="h2-seo">Где дома становится трудно</h2>
-  <p class="h2">Где <span class="acc">«нет»</span> чаще всего превращается в крик</p>
-  <div class="sits">
-    <article class="sit"><div class="sit__img"><img src="../assets/img/ch4-krik-800.webp" width="800" height="533" alt="Мама кричит в трубу, ребенок закрывает уши" loading="lazy"></div>
-      <h3 class="sit__h">Утренние сборы</h3><p>Вы уже опаздываете, а просьбу одеться приходится повторять снова и снова, пока не переходите на крик.</p></article>
-    <article class="sit"><div class="sit__img"><img src="../assets/img/ch2-pravila-800.webp" width="800" height="533" alt="Мама с часами у экрана, ребенок не хочет выключать" loading="lazy"></div>
-      <h3 class="sit__h">Пора выключать мультики</h3><p>Договаривались об одной серии. Теперь кажется, что ребенок специально делает наоборот.</p></article>
-    <article class="sit"><div class="sit__img"><img src="../assets/img/ch8-onfim-800.webp" width="800" height="533" alt="Урок рисования у старого учителя" loading="lazy"></div>
-      <h3 class="sit__h">Уроки вечером</h3><p>К вечеру сил мало. Просьба сесть за уроки заканчивается ссорой, а потом вы вините себя за срыв.</p></article>
+  <h2 class="h2-seo">Когда ребенок не слушается</h2>
+  <p class="h2">Утро, вечер и все, что <span class="acc">между ними</span></p>
+  <div class="scenes scenes--a">
+    <article class="scene"><img src="../assets/img/ch4-krik-800.webp" width="800" height="800" alt="Мама кричит в трубу, ребенок закрывает уши" loading="lazy">
+      <h3 class="scene__h">Утренние сборы</h3><p>До выхода десять минут, а второй носок ищут всей семьей. Просьбу одеться вы повторяете уже на повышенных тонах.</p></article>
+    <article class="scene"><img src="../assets/img/ch8-onfim-800.webp" width="800" height="533" alt="Урок рисования у старого учителя" loading="lazy">
+      <h3 class="scene__h">Уроки вечером</h3><p>К вечеру сил нет ни у кого. Над прописями ссорятся оба, а потом вы до ночи вините себя за крик.</p></article>
   </div>
+  <div class="scenes scenes--b">
+    <article class="scene"><img src="../assets/img/ch2-pravila-800.webp" width="800" height="800" alt="Мама с часами у экрана, ребенок не хочет выключать" loading="lazy">
+      <div><h3 class="scene__h">Пора выключать мультики</h3><p>Договаривались на одну серию, идет третья. После слова «выключаю» начинается такой концерт, будто у ребенка отнимают последнее.</p></div></article>
+    <article class="scene"><img src="../assets/img/pro-stolpA-800.webp" width="800" height="800" alt="Ребенок лежит на полу рынка и бьет ногами" loading="lazy">
+      <div><h3 class="scene__h">Касса в супермаркете</h3><p>Ребенок лежит на полу и требует киндер, а очередь ждет, что вы будете делать. Вы и сами ждете.</p></div></article>
+  </div>
+</div></section>
 
-  <div class="how">
-    <div>
-      <h2 class="h2-seo">Как проходит первая встреча</h2>
-      <ol class="steps">
-        <li><div><b>Расскажете о ситуации</b><span>Например, как проходят утренние сборы.</span></div></li>
-        <li><div><b>Разберете ее с психологом</b><span>Что переживаете вы и ребенок и в какие моменты становится трудно.</span></div></li>
-        <li><div><b>Обсудите следующие шаги</b><span>Получите рекомендации и домашнее задание.</span></div></li>
-      </ol>
-    </div>
-    <figure class="wheel" style="margin:0">
-      <p class="wheel__t">Колесо баланса</p>
-      <svg viewBox="-56 2 472 292" role="img" aria-label="Пример колеса баланса: эмоции 6,5, познание 3, общение 5,5, тело 3, самооценка 5, поведение 7 из 10" xmlns="http://www.w3.org/2000/svg">
+<!-- 3 -->
+<section class="sec"><div class="wrap ages">
+  <div>
+    <h2 class="h2-seo">Непослушание в разном возрасте</h2>
+    <p class="h2">Чем старше ребенок, тем изобретательнее его <span class="acc">«нет»</span></p>
+  </div>
+  <div>
+    <div class="age"><p class="age__y">2–4 года</p><div><p class="age__q">«Я сам!»</p><p>Ребенок хочет делать все сам и с трудом отрывается от игры, для этого возраста это нормально. Насторожиться стоит, если конфликты идут с утра до вечера.</p></div></div>
+    <div class="age"><p class="age__y">5–7 лет</p><div><p class="age__q">«Ну еще минуточку»</p><p>После сада и кружков у ребенка просто не остается сил на договоренности. А вот согласие только из страха — повод разобраться, что происходит.</p></div></div>
+    <div class="age"><p class="age__y">Школьник</p><div><p class="age__q">«Потом сделаю»</p><p>За спорами об уроках и резкими ответами часто стоит школьный стресс. Когда дома все чаще говорят на повышенных тонах, с этим лучше прийти к психологу.</p></div></div>
+  </div>
+</div></section>
+
+<!-- 4 -->
+<section class="sec"><div class="wrap how">
+  <div class="how__txt">
+    <h2 class="h2-seo">Как проходит первая встреча</h2>
+    <p class="h2" style="margin-top:12px">Ребенка на нее брать <span class="acc">не нужно</span></p>
+    <p>Первая встреча — с вами. Когда взрослый меняет свои реакции, поведение ребенка часто выравнивается само, поэтому начинать удобнее с родителя.</p>
+    <p>Вы рассказываете, как у вас проходят, например, утренние сборы, и вместе с психологом разбираете, что в эти минуты чувствуете вы и что ребенок. В конце психолог предлагает, что попробовать дома, и дает домашнее задание. Если понадобится работа с самим ребенком, подберем ему специалиста и составим общий план.</p>
+  </div>
+  <figure class="wheel frame">
+    <p class="wheel__t">Колесо баланса</p>
+    <svg viewBox="-56 2 472 292" role="img" aria-label="Пример колеса баланса: эмоции 6,5, познание 3, общение 5,5, тело 3, самооценка 5, поведение 7 из 10" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="5" stroke="#7D353D" stroke-width="1.1"/></pattern></defs>
 <polygon points="180.0,124.0 202.5,137.0 202.5,163.0 180.0,176.0 157.5,163.0 157.5,137.0" fill="none" stroke="#2B221C" stroke-opacity="0.18" stroke-width="0.8"/>
 <polygon points="180.0,98.0 225.0,124.0 225.0,176.0 180.0,202.0 135.0,176.0 135.0,124.0" fill="none" stroke="#2B221C" stroke-opacity="0.18" stroke-width="0.8"/>
@@ -262,20 +351,94 @@ a { color: inherit; }
 <circle cx="117.0" cy="113.6" r="2.6" fill="#7D353D"/>
 <text x="70.9" y="91.0" text-anchor="end" font-family="PT Serif, Georgia, serif" font-size="15" fill="#5D4E42">Поведение <tspan fill="#7D353D">7,0</tspan></text>
 </svg>
-      <p>Где ребенку нужна поддержка и какие шаги попробовать дома.</p>
-    </figure>
-    <div class="trust">
-      <h2 class="h2-seo">Кто вам поможет</h2>
-      <div class="nat"><img src="../assets/img/natalia.webp" width="72" height="72" alt="Наталья Кисельникова" loading="lazy"><p>Методологию «Балансити» разработала Наталья Кисельникова, кандидат психологических наук. В команду берут одного психолога из пятидесяти.</p></div>
-      <p class="trust__p">Все, что вы обсуждаете, остается между вами и специалистом. Перенести встречу можно бесплатно за 24 часа, а если она не состоялась, вернем оплату.</p>
-      <p class="trust__q">«По совету психолога поменяли пару вещей в утреннем распорядке. Сборы перестали быть ежедневной войной».<small>Павел, папа Алисы, 7 лет</small></p>
+    <p class="muted">Такой отчет придет после встречи: видно, в каких сферах ребенку сейчас нужна поддержка. Цифры на картинке — из примера.</p>
+  </figure>
+</div></section>
+
+<!-- 5 -->
+<section class="sec"><div class="wrap">
+  <h2 class="h2-seo">Истории семей</h2>
+  <p class="big-quote">«Впервые кто-то сказал мне: вы устали, и <span class="acc">это нормально</span>»</p>
+  <p class="muted">Ксения, мама Левы, пять лет. Ждала лекцию о том, как правильно воспитывать, а получила поддержку, и уже в тот же вечер стало спокойнее.</p>
+  <div class="quotes">
+    <blockquote class="quote"><p>«По совету психолога поменяли пару вещей в утреннем распорядке: добавили выбор и понятный ритм. Сборы перестали быть ежедневной войной».</p><cite>Павел, папа Алисы, семь лет, апрель 2026</cite></blockquote>
+    <blockquote class="quote"><p>«На встрече разобрали конкретные ситуации из нашей жизни и прямо проговорили фразы, которые помогают, когда ребенок злится и закрывается».</p><cite>Евгения, мама четырехлетки, февраль 2026</cite></blockquote>
+  </div>
+</div></section>
+
+<!-- 6 -->
+<section class="sec"><div class="wrap">
+  <h2 class="h2-seo">Психологи «Балансити»</h2>
+  <p class="h2">В команду попадает один психолог <span class="acc">из пятидесяти</span></p>
+  <div class="team">
+    <div class="nat">
+      <img src="../assets/img/natalia.webp" width="200" height="200" alt="Наталья Кисельникова" loading="lazy">
+      <p class="nat__name">Наталья Кисельникова</p>
+      <p class="nat__role">архитектор методологии «Балансити», кандидат психологических наук</p>
+      <p class="txt">Наталья разработала методологию, по которой работает сервис, и комментирует каждую главу курса «Наказариум». Психологи команды подбирают подход под запрос семьи и следят, меняется ли что-то после встреч.</p>
     </div>
+    <div class="ppl">
+      <div><img src="https://balansity.ru/storage/v1/object/public/avatars/9971b757-a8a3-5482-b680-59942f5d451b/beget-106453ed3407388a7ebceb0d.webp" width="160" height="160" alt="Юлия" loading="lazy"><b>Юлия</b><span>детский психолог, опыт семь лет</span></div>
+      <div><img src="https://balansity.ru/storage/v1/object/public/avatars/62e62655-c4f4-5ad5-9e36-30dd0986d3d4/dmitry-kiselev-6ab8a4c0d8bc2d63.png" width="160" height="160" alt="Дмитрий" loading="lazy"><b>Дмитрий</b><span>детский психолог, опыт 11 лет</span></div>
+      <div><img src="https://balansity.ru/storage/v1/object/public/avatars/1a5ba39d-87f1-5f8b-8e80-9a1e7fcd37f5/beget-fb665a22d14884e1fbec9058.jpg" width="160" height="160" alt="Евгения" loading="lazy"><b>Евгения</b><span>детский психолог, опыт десять лет</span></div>
+      <div><img src="https://balansity.ru/storage/v1/object/public/avatars/9ba73593-4e58-5b64-b47b-9763c715ba95/beget-e16734fc12d5667fb0fd9759.webp" width="160" height="160" alt="Татьяна" loading="lazy"><b>Татьяна</b><span>семейный психолог, опыт девять лет</span></div>
+      <div><img src="https://balansity.ru/storage/v1/object/public/avatars/86e29fdd-1b1b-57a4-8954-9c18f2d0a28c/beget-d6f910973a787d465bac1deb.jpg" width="160" height="160" alt="Ксения" loading="lazy"><b>Ксения</b><span>детский психолог, опыт 11 лет</span></div>
+      <div><img src="https://balansity.ru/storage/v1/object/public/avatars/c26536ec-aee1-5979-92aa-b2f9d1dd3f05/beget-198334c19026a552b03204cc.webp" width="160" height="160" alt="Екатерина" loading="lazy"><b>Екатерина</b><span>подростковый психолог, опыт четыре года</span></div>
+      <div><img src="https://balansity.ru/storage/v1/object/public/avatars/9ffc9dd4-0db6-5893-8398-24fea03073b8/beget-33b15f7fda8d3e75b6ec8356.jpg" width="160" height="160" alt="Карина" loading="lazy"><b>Карина</b><span>детский психолог, опыт пять лет</span></div>
+      <div><img src="https://balansity.ru/storage/v1/object/public/avatars/0a219369-0ae5-5714-b2c6-41831c80cfc9/1794937346719.webp" width="160" height="160" alt="Марина" loading="lazy"><b>Марина</b><span>семейный психолог, опыт два года</span></div>
+      <a class="ppl__all" href="#">Все специалисты «Балансити»</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 -->
+<section class="sec"><div class="wrap">
+  <h2 class="h2-seo">Гарантии и условия</h2>
+  <p class="h2">Что будет, если что-то <span class="acc">пойдет не так</span></p>
+  <div class="guar frame">
+    <div><b>Психолог не подошел</b><p>Подберем другого бесплатно и не спросим почему.</p></div>
+    <div><b>Не получилось прийти</b><p>Перенести встречу можно бесплатно за сутки. Если встреча не состоялась, вернем деньги.</p></div>
+    <div><b>Все останется между вами</b><p>Что вы рассказываете на встрече, знаете только вы и специалист, третьим лицам данные не передаем.</p></div>
+    <div><b>Чужие не подключатся</b><p>Видеосвязь идет по зашифрованному каналу.</p></div>
+    <div><b>Запись встречи</b><p>Видео шифруется, нужно только для отчета и удаляется после обработки.</p></div>
+    <div><b>Подписка о неразглашении</b><p>Каждый специалист подписывает NDA и проходит обучение этике работы с детьми.</p></div>
+  </div>
+</div></section>
+
+<!-- 9 -->
+<section class="sec"><div class="wrap faq">
+  <h2 class="h2">Частые вопросы</h2>
+  <div>
+    <details><summary>А если одной встречи окажется мало?</summary><p>Для этого есть программа «Договориться с ребенком»: четыре встречи психолога с ребенком и одна с вами, ее дарим. Все встречи ведет один специалист и после каждой присылает отчет. Стоит 20&nbsp;000&nbsp;₽, <a href="#">подробнее о программе</a>.</p></details>
+    <details><summary>Сколько встреч понадобится?</summary><p>Начните с одной. Часто после нее уже понятно, в чем причина и что делать, и этого хватает. Если ситуация сложнее, психолог прямо скажет, сколько примерно встреч может понадобиться. Уговаривать на долгую терапию никто не будет.</p></details>
+    <details><summary>Что будет после записи?</summary><p>После оплаты на почту придет письмо с деталями встречи и чеком. В личном кабинете за 15 минут до начала появится кнопка видеозвонка.</p></details>
+    <details><summary>А если нам нужен узкий специалист?</summary><p>Скажем об этом сразу. Если нужна узкоспециальная или медицинская помощь, которую мы не оказываем, психолог объяснит, куда обратиться.</p></details>
+    <details><summary>Если понадобится долгая работа с разными специалистами?</summary><p>На первой встрече психолог подберет специалистов под ваш запрос и поможет решить, к кому идти в первую очередь, чтобы не перегружать ребенка. Если продолжите у нас, ваш психолог будет вести семью все это время.</p></details>
+    <details><summary>Вы работаете с семьями за рубежом?</summary><p>Да, все встречи онлайн, а время показывается в вашем часовом поясе. Оплатить можно и зарубежной картой.</p></details>
   </div>
 </div></section>
 </main>
 
+<footer class="foot"><div class="wrap">
+  <div><svg class="bl-logo" viewBox="0 0 1198 264" aria-label="Балансити" role="img" xmlns="http://www.w3.org/2000/svg">
+<path d="M407.219 198.197V190.201C407.219 182.114 403.996 178.071 397.551 178.071H369.654V212.257L390.37 212.533C397.183 212.533 401.878 210.879 404.456 207.57C406.298 204.997 407.219 201.873 407.219 198.197ZM369.101 121.829C369.101 139.657 369.285 151.42 369.654 157.118C389.173 156.566 403.812 157.026 413.571 158.496C423.515 159.967 429.5 164.837 431.525 173.108C433.735 181.195 434.84 185.882 434.84 187.169V203.711C434.84 212.165 431.617 219.058 425.172 224.388C418.727 229.534 409.889 232.107 398.656 232.107H342.309L342.033 100.049L367.72 100.324H426.001L425.725 121.829H369.101Z" fill="currentColor"/>
+<path d="M535.571 229.35H507.949V219.977C507.581 228.064 499.663 232.107 484.195 232.107C473.515 232.107 463.755 228.615 454.917 221.631C445.526 214.095 440.83 205.181 440.83 194.888C440.83 188.272 442.671 181.655 446.354 175.038C450.037 168.238 454.548 162.816 459.888 158.772C466.333 153.993 474.896 151.604 485.576 151.604C494.783 151.604 502.241 152.89 507.949 155.464V148.02C507.949 132.581 501.965 124.861 489.996 124.861C484.84 124.861 480.973 126.24 478.395 128.997C476.553 131.019 474.712 134.878 472.87 140.576H445.526C445.526 129.181 449.577 119.439 457.679 111.352C465.781 103.265 475.541 99.2215 486.957 99.2215H494.139C505.556 99.2215 515.315 103.265 523.417 111.352C531.519 119.439 535.571 129.181 535.571 140.576V229.35ZM507.949 193.786C507.949 188.823 505.924 184.596 501.873 181.103C498.006 177.611 493.586 175.865 488.615 175.865C483.643 175.865 478.763 177.887 473.975 181.931C469.372 185.79 467.07 190.11 467.07 194.888C467.07 199.667 469.556 203.619 474.528 206.743C478.947 209.684 483.643 211.154 488.615 211.154C493.586 211.154 498.006 209.5 501.873 206.192C505.924 202.7 507.949 198.564 507.949 193.786Z" fill="currentColor"/>
+<path d="M541.248 232.107L573.013 100.049L602.567 100.324L633.227 232.107H604.501L587.652 136.716L570.527 232.107H541.248Z" fill="currentColor"/>
+<path d="M732.913 229.35H705.292V219.977C704.924 228.064 697.006 232.107 681.538 232.107C670.858 232.107 661.098 228.615 652.26 221.631C642.868 214.095 638.173 205.181 638.173 194.888C638.173 188.272 640.014 181.655 643.697 175.038C647.38 168.238 651.891 162.816 657.231 158.772C663.676 153.993 672.239 151.604 682.919 151.604C692.126 151.604 699.584 152.89 705.292 155.464V148.02C705.292 132.581 699.308 124.861 687.339 124.861C682.183 124.861 678.316 126.24 675.738 128.997C673.896 131.019 672.055 134.878 670.213 140.576H642.868C642.868 129.181 646.92 119.439 655.022 111.352C663.124 103.265 672.883 99.2215 684.3 99.2215H691.482C702.898 99.2215 712.658 103.265 720.76 111.352C728.862 119.439 732.913 129.181 732.913 140.576V229.35ZM705.292 193.786C705.292 188.823 703.267 184.596 699.216 181.103C695.349 177.611 690.929 175.865 685.957 175.865C680.986 175.865 676.106 177.887 671.318 181.931C666.715 185.79 664.413 190.11 664.413 194.888C664.413 199.667 666.899 203.619 671.871 206.743C676.29 209.684 680.986 211.154 685.957 211.154C690.929 211.154 695.349 209.5 699.216 206.192C703.267 202.7 705.292 198.564 705.292 193.786Z" fill="currentColor"/>
+<path d="M826.312 232.107H799.796V180.552H767.755L768.031 232.107H741.515L741.791 100.049H767.755V150.777H799.796L800.072 100.049H826.036L826.312 232.107Z" fill="currentColor"/>
+<path d="M925.465 190.753C925.465 202.148 921.414 211.89 913.312 219.977C905.21 228.064 895.45 232.107 884.034 232.107H876.852C865.435 232.107 855.676 228.064 847.574 219.977C839.471 211.89 835.42 202.148 835.42 190.753V140.576C835.42 129.181 839.471 119.439 847.574 111.352C855.676 103.265 865.435 99.2215 876.852 99.2215H884.034C895.45 99.2215 905.21 103.265 913.312 111.352C921.414 119.439 925.465 129.181 925.465 140.576V155.188H897.844C897.844 145.447 897.108 138.554 895.635 134.511C893.057 127.343 887.809 123.759 879.89 123.759C868.658 123.759 863.042 131.478 863.042 146.917V183.309C863.042 198.748 869.026 206.468 880.995 206.468C889.098 206.468 894.254 203.067 896.463 196.267C897.384 193.142 897.844 186.342 897.844 175.865H925.465V190.753Z" fill="currentColor"/>
+<path d="M1018.34 100.324L1018.07 232.107H992.104L991.827 157.945L958.682 232.107H932.718L933.547 100.324H960.063L957.025 180.552L989.065 100.324H1018.34Z" fill="currentColor"/>
+<path d="M1105.89 125.137H1080.2L1080.48 232.107H1054.51L1054.24 125.137H1029.38V100.049H1105.89V125.137Z" fill="currentColor"/>
+<path d="M1198 100.324L1197.72 232.107H1171.76L1171.48 157.945L1138.34 232.107H1112.37L1113.2 100.324H1139.72L1136.68 180.552L1168.72 100.324H1198Z" fill="currentColor"/>
+<path d="M89.674 0C113.043 0.000395882 131.988 18.6995 131.988 41.7659C131.988 57.4257 123.255 71.0699 110.335 78.2196C128.547 83.8217 136.679 98.859 151.124 111.123C165.569 123.387 188.786 124.769 199.656 122.065C191.134 116.859 185.464 107.609 185.464 97.0616C185.464 80.7883 198.96 67.5962 215.608 67.5962C232.257 67.5964 245.753 80.7884 245.753 97.0616C245.753 107.957 239.702 117.469 230.708 122.568C255.606 129.635 288.867 171.064 288.867 204.908C288.867 249.236 248.481 264 204.319 264C196.176 264 196.737 257.048 201.871 250.797C206.768 244.835 211.297 238.91 215.045 233.343C230.963 209.696 230.963 174.226 204.433 162.403C184.847 153.674 169.868 166.385 158.62 175.184C154.426 178.465 148.272 165.972 144.732 161.244C135.301 148.648 119.264 136.66 96.622 146.751C65.5771 160.586 58.8735 197.98 77.5005 225.651C82.1507 232.559 88.777 241.732 96.622 250.797C101.462 256.389 105.682 264 95.1142 264C48.1442 264 1.57558e-08 260.777 0 194.538C-8.27578e-09 121.326 44.9789 83.9729 68.2398 77.782C55.7454 70.5221 47.3591 57.1117 47.3591 41.7659C47.3592 18.6992 66.3044 0 89.674 0Z" fill="currentColor"/>
+<path d="M194.59 228.158C192.167 231.591 185.47 240.22 182.304 243.897C155.992 274.836 125.97 256.788 114.247 243.897C109.175 238.306 101.883 228.389 98.8759 224.129C86.8312 207.064 91.1659 184.003 111.24 175.47C125.881 169.247 136.251 176.64 142.35 184.408C144.639 187.324 151.036 199.981 154.337 197.265C163.036 190.107 175.063 179.025 187.728 184.408C204.883 191.7 204.883 213.575 194.59 228.158Z" fill="currentColor"/>
+</svg>
+<p>Участник проекта «Сколково». Партнер программы «Карта москвича»: держателям карты скидка на консультации.</p></div>
+  <p>Психологический сервис издания «Нет, это нормально»</p>
+</div></footer>
+
 <div class="fbar is-hidden" data-fbar><div class="wrap">
-  <p class="fbar__t"><span class="fbar__name"><span class="fbar__desk">Первая встреча с психологом</span><span class="fbar__mob">Первая встреча, 1&nbsp;800&nbsp;₽</span></span><span class="fbar__p">1&nbsp;800&nbsp;₽ вместо 5&nbsp;000&nbsp;₽, бесплатная отмена за 24 часа</span></p>
+  <p class="fbar__t"><span class="fbar__name"><span class="fbar__desk">Первая встреча с психологом</span><span class="fbar__mob">Первая встреча, 1&nbsp;800&nbsp;₽</span></span><span class="fbar__p">1&nbsp;800&nbsp;₽ вместо 5&nbsp;000&nbsp;₽</span></p>
   <a class="fbar__btn" href="#zapis">Записаться</a>
 </div></div>
 
