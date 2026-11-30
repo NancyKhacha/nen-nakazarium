@@ -615,6 +615,7 @@ main > .plate--sep { margin-top: var(--sec); }
 /* Наталья — у абзаца о том, что она сделала для курса */
 .nat { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 32px; align-items: center; }
 .nat__img { width: 160px; height: 160px; }
+.nat__img--round { border-radius: 50%; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ink); }
 @media (max-width: 1199px) { .nat { grid-template-columns: 120px minmax(0, 1fr); gap: 24px; } .nat__img { width: 120px; height: 120px; } }
 @media (max-width: 767px) { .nat { display: block; } .nat__img { width: 120px; height: 120px; margin-bottom: 16px; } }
 /* с чего начать */
